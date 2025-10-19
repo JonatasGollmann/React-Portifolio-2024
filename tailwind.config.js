@@ -1,25 +1,21 @@
-/** @type {import('tailwindDss').Config} */
+/** @type {import('tailwindcss').Config} */
 export default {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       fontFamily:{
         'Gantari': ['Gantari', 'sans-serif'],
+        'Iceland': ['Iceland', 'sans-serif']
       },
       colors: {
-        'black-1':'#111920',
-        'black-2':'#131B23',
-        'green-1':'#1B453C',
-        'green-2':'#1F5A48',
-        'green-3':'#21654E',
-        'light-green-1':'#A4D0AB',
-        'light-green-2':'#C0DDC6',
-        'white-1':'#F8F3FC',
-        'white-2':'#FCF7FF',
-        'white-3':'#FFFFFF'
+        'primary': "rgba(var(--color-bg-1) / <alpha-value>)",
+        'secondary': "rgba(var(--color-bg-2) / <alpha-value>)",
+        'primary_text': "rgba(var(--color-primary-1) / <alpha-value>)",
+        'secondary_text': "rgba(var(--color-primary-2) / <alpha-value>)",
       }
     },
     

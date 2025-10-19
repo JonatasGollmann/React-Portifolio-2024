@@ -10,6 +10,8 @@ export interface IUsuarioGitHub{
     repo: number;
     login: string;
     url: string;
+    bio: string;
+    followers: number;
 }
 
 export interface IRepositorioGitHub{
@@ -18,4 +20,5 @@ export interface IRepositorioGitHub{
     description: string;
     url: string;
     created_at: string;
+    language?: string;
 }

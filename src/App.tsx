@@ -1,3 +1,4 @@
+import { useState } from "react";
 import About from "./common/aboutSection";
 import Contact from "./common/contactSection";
 import Landing from "./common/landingSection";
@@ -6,11 +7,17 @@ import Header from "./components/Header/header";
 
 
 function App() {
+  const [theme, setTheme] = useState('light');
+
+  const handleThemeChange = (newTheme: string) => {
+    setTheme(newTheme);
+  };
+
   return (
     <>
-      <div className="flex flex-col font-Gantari ">
-        <Header />
-        <main className="bg-gradient-to-tr to-white-3 from-white-2">
+      <div className={`flex flex-col font-Gantari ${theme === 'dark' ? 'dark' : ''}`}>
+        <Header onThemeChange={handleThemeChange} />
+        <main className="bg-gradient-to-tr to-primary from-secondary transition-all duration-500">
           <Landing />
           <About />
           <Contact />

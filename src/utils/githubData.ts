@@ -10,7 +10,9 @@ export async function UserData(){
             name: userJson.name,
             repo: userJson.public_repos,
             login: userJson.login.toLowerCase(),
-            url: userJson.html_url
+            url: userJson.html_url,
+            bio: userJson.bio,
+            followers: userJson.followers,
         }
         return usuarioGitHub;
     }else{
@@ -28,7 +30,8 @@ export async function ReposData(){
                 name: repo.name,
                 description: repo.description,
                 url: repo.html_url,
-                created_at: formataDate(repo.created_at)
+                created_at: formataDate(repo.created_at),
+                language: repo.language
             }
         })
         return repositorioGitHub;

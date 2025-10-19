@@ -1,5 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Gantari:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Gantari:ital,wght@0,100..900;1,100..900&family=Iceland&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode */
+    --color-bg-1: 245 245 245; /* white-1 */
+    --color-bg-2: 225 225 225; /* white-2 */
+    --color-primary-1: 33 101 78; /* green-1 */
+    --color-primary-2: 31 90 72; /* green-2 */
+  }
+
+  .dark {
+    /* Dark mode */
+    --color-bg-1: 38 38 38; /* black-1 */
+    --color-bg-2: 50 50 50; /* black-2 */
+    --color-primary-1: 164 208 171; /* light-green-1 */
+    --color-primary-2: 192 221 198; /* light-green-2 */
+  }
+}
