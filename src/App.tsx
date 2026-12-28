@@ -1,31 +1,26 @@
-import { useState } from "react";
-import About from "./common/aboutSection";
-import Contact from "./common/contactSection";
-import Landing from "./common/landingSection";
-import Footer from "./components/Footer/footer";
-import Header from "./components/Header/header";
+import { lazy, Suspense, useEffect } from "react";
+import Barra from "./shared/Barra";
+import { useRota } from "./shared/rota";
 
+const Inicio = lazy(() => import("./gsap/Gsap"));
+const Blokoto = lazy(() => import("./blokoto/Blokoto"));
 
-function App() {
-  const [theme, setTheme] = useState('light');
-
-  const handleThemeChange = (newTheme: string) => {
-    setTheme(newTheme);
-  };
+export default function App() {
+  const rota = useRota();
+  useEffect(() => {
+    document.title = rota === "blokoto" ? "Blokoto, por Jonatas Gollmann" : "Jonatas Gollmann, desenvolvedor";
+    window.scrollTo(0, 0);
+  }, [rota]);
 
   return (
     <>
-      <div className={`flex flex-col font-Gantari ${theme === 'dark' ? 'dark' : ''}`}>
-        <Header onThemeChange={handleThemeChange} />
-        <main className="bg-gradient-to-tr to-primary from-secondary transition-all duration-500">
-          <Landing />
-          <About />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
+      <button className="pular" onClick={() => document.getElementById("conteudo")?.focus()}>Pular para o conteúdo</button>
+      {rota === "blokoto" && <Barra />}
+      <main id="conteudo" tabIndex={-1} key={rota} className="entrada">
+        <Suspense fallback={<div className="carregando">Carregando…</div>}>
+          {rota === "blokoto" ? <Blokoto /> : <Inicio />}
+        </Suspense>
+      </main>
     </>
   );
 }
-
-export default App;

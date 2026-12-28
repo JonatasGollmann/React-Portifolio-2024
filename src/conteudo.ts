@@ -1,0 +1,136 @@
+// Todo o texto do portfólio mora aqui.
+
+export const pessoa = {
+  nome: "Jonatas",
+  sobrenome: "Gollmann",
+  papel: "Desenvolvedor na Awise",
+  resumo: "Crio experiências digitais modernas e acessíveis.",
+  sobre: [
+    "Sou apaixonado por dar vida a designs e criar aplicações que cativam quem usa.",
+    "Minha curiosidade por tecnologia vem da infância. Hoje estudo Engenharia da Computação e trabalho principalmente com front-end, em React, Svelte e Vue, além de me aventurar em C#, Python e PHP.",
+  ],
+  email: "jonatasgollmann@gmail.com",
+  mailto: "mailto:jonatasgollmann@gmail.com?subject=Contato%20pelo%20site",
+  linkedin: "https://www.linkedin.com/in/jonatas-gollmann/",
+  github: "https://github.com/jonatasgollmann",
+};
+
+export interface Experiencia {
+  id: "awise" | "saude" | "blokoto";
+  empresa: string;
+  cargo: string;
+  periodo: string;
+  ano: string;
+  resumo: string;
+  pontos: string[];
+  tecnologias: string[];
+}
+
+export const experiencias: Experiencia[] = [
+  {
+    id: "awise",
+    empresa: "Awise",
+    cargo: "Desenvolvedor",
+    periodo: "Desde abril de 2025",
+    ano: "2025",
+    resumo: "Entrei como estagiário e hoje sou desenvolvedor. Crio aplicações web eficientes e escaláveis com a equipe.",
+    pontos: [
+      "Interfaces e features responsivas e interativas com Vue, Ember, TypeScript, Tailwind e SCSS.",
+      "Correção de bugs e melhorias em aplicações existentes.",
+      "Trabalho lado a lado com outros devs para garantir a melhor experiência do usuário.",
+    ],
+    tecnologias: ["Vue", "Ember", "TypeScript", "Tailwind", "SCSS"],
+  },
+  {
+    id: "saude",
+    empresa: "Secretaria de Saúde de Santa Cruz do Sul",
+    cargo: "Estagiário em TI",
+    periodo: "Junho de 2024 a abril de 2025",
+    ano: "2024",
+    resumo: "A secretaria não tinha um setor de TI estruturado. Comecei organizando os processos.",
+    pontos: [
+      "Tempo de resposta aos chamados técnicos reduzido em 90%.",
+      "Processos de TI organizados e documentados, mais fáceis de acompanhar.",
+      "Padrão de manutenção preventiva, com menos falhas e equipamentos que duram mais.",
+    ],
+    tecnologias: [],
+  },
+  {
+    id: "blokoto",
+    empresa: "Blokoto",
+    cargo: "Desenvolvedor voluntário",
+    periodo: "2022 até hoje",
+    ano: "2022",
+    resumo: "Um jogo de construção de mundos. Desenvolvo as ferramentas que a equipe usa para cuidar dele.",
+    pontos: [
+      "Desenvolvimento das ferramentas administrativas do jogo, o Blokoto Administration Panel.",
+      "Design e implementação de novas funcionalidades no site.",
+      "Organização e planejamento do projeto e da comunidade.",
+    ],
+    tecnologias: ["Svelte"],
+  },
+];
+
+export const exp = (id: Experiencia["id"]) => experiencias.find((e) => e.id === id)!;
+
+export interface Projeto {
+  nome: string;
+  ano: string;
+  descricao: string;
+  tecnologias: string[];
+  codigo: string;
+  /** Objeto 3D que representa o projeto no percurso. */
+  objeto: "conversa" | "invasor" | "site" | "predio" | "lista";
+  site?: string;
+}
+
+const repo = (n: string) => `https://github.com/JonatasGollmann/${n}`;
+
+export const projetos: Projeto[] = [
+  {
+    nome: "PuriAutomation",
+    ano: "2026",
+    descricao: "Chatbot de WhatsApp baseado em regras, feito com Node.js e whatsapp-web.js.",
+    tecnologias: ["JavaScript", "Node.js"],
+    codigo: repo("PuriAutomation"),
+    objeto: "conversa",
+  },
+  {
+    nome: "Space Invaders",
+    ano: "2024",
+    descricao: "O clássico refeito com PyGame para a disciplina de Linguagem de Programação I.",
+    tecnologias: ["Python"],
+    codigo: repo("Python-SpaceInvaders"),
+    objeto: "invasor",
+  },
+  {
+    nome: "Dom Alberto",
+    ano: "2024",
+    descricao: "Releitura da página do curso de Engenharia da Computação da faculdade.",
+    tecnologias: ["React", "TypeScript", "Tailwind"],
+    codigo: repo("React-DomAlbertoEngComp"),
+    objeto: "site",
+  },
+  {
+    nome: "Condomínio",
+    ano: "2024",
+    descricao: "Cadastro de moradores feito com o framework fullstack Remix.",
+    tecnologias: ["Remix", "TypeScript"],
+    codigo: repo("Remix-Condiminio-CRUD"),
+    objeto: "predio",
+  },
+  {
+    nome: "Svelte ToDo",
+    ano: "2024",
+    descricao: "Lista de tarefas com Svelte, Prisma e Tailwind.",
+    tecnologias: ["Svelte", "Prisma", "Tailwind"],
+    codigo: repo("Svelte-ToDo-App"),
+    objeto: "lista",
+  },
+];
+
+export const habilidades = ["JavaScript", "TypeScript", "React", "Vue", "Svelte", "Ember", "Tailwind", "Python"];
+export const ferramentas = ["Figma", "Photoshop", "VS Code", "Git", "GitHub"];
+
+export const convite =
+  "Estou sempre aberto a novas oportunidades e desafios. Me escreva para falar de projetos, colaborações ou qualquer outra coisa.";
