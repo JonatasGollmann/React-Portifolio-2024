@@ -1,4 +1,5 @@
-.blokoto { background: var(--noite); color: #ebe8f2; }
+/* Esta página tem paleta própria, com as cores do jogo. */
+.blokoto { --rosa: #ead9d6; --vinho: #3b1526; --azul: #3a55b8; --traco: var(--azul); background: var(--noite); color: #ebe8f2; }
 .blokoto h2 { font-weight: 560; font-size: clamp(38px, 5.4vw, 86px); line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
 .b-topo { position: relative; height: 100svh; min-height: 600px; background: url("../assets/blokoto/ceu.webp") center / cover #8fc7ff; color: var(--noite); overflow: hidden; }
 .b-tela { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }

@@ -1,27 +1,21 @@
 import { ReactNode, useEffect, useRef, useState } from "react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import painel from "../assets/blokoto/painel.webp";
 import editor from "../assets/blokoto/editor-colaborativo.webp";
 import mundos from "../assets/blokoto/mundos.webp";
 import portais from "../assets/blokoto/portais.webp";
-import domAlberto from "../assets/dom-alberto.webp";
 import logoBlokoto from "../assets/blokoto_logo.svg";
 import { convite, exp, experiencias, ferramentas, habilidades, pessoa, projetos } from "../conteudo";
 import Marca, { MARCA, PASSARO } from "../shared/Marca";
 import { destino, semMovimento } from "../shared/rota";
 import { animar, trocarTela, type Largura } from "./animar";
-import { Arte, RascunhoPainel, RascunhoSite } from "./Pecas";
+import { LETRAS, noInicio } from "./abertura";
+import Estampa from "./Estampa";
+import { Arte, RascunhoPainel } from "./Pecas";
 import { gsap, ScrollTrigger, useGSAP } from "./plugins";
 import "./gsap.css";
 
 const Externo = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
-const CURSOR = "M2 2L2 25L8.5 19L13 29L17.5 27L13 17.500L22 17Z";
-const Cursor = () => <svg className="cursor" viewBox="0 0 26 32" aria-hidden="true"><path d={CURSOR} /></svg>;
-
-/** Texto selecionado, como em uma ferramenta de design. */
-const Selecao = ({ children, puxar }: { children: string; puxar?: boolean }) => (
-  <span className="selecao"><span className="estica">{children}</span><i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" className={puxar ? "puxador" : ""} /><Cursor /></span>
-);
-
 const Pontos = ({ itens }: { itens: string[] }) => <ul className="pontos">{itens.map((p) => <li key={p}>{p}</li>)}</ul>;
 
 /** Onde cada tecnologia aparece neste portfólio. */
@@ -69,15 +63,19 @@ export default function Gsap() {
       </header>
 
       <section className="abre">
+        <Estampa />
         <h1 aria-label={`${pessoa.nome} ${pessoa.sobrenome}`}>
-          <span className="linha estica" aria-hidden="true">{pessoa.nome}</span>
-          <span className="linha" aria-hidden="true"><Selecao puxar>{pessoa.sobrenome}</Selecao></span>
+          <span className="nome" aria-hidden="true">{LETRAS.map((l, i) => <span key={i} className={noInicio(i) ? "letra" : "letra fora"}><span>{l}</span></span>)}</span>
+          <span className="medida" aria-hidden="true" />
         </h1>
-        <div className="abre-papel"><p>{pessoa.papel}</p><p>{pessoa.resumo}</p></div>
-        <div className="janelas" aria-hidden="true">
-          <div className="janela j1"><RascunhoSite /><img className="real" src={domAlberto} width="1440" height="900" alt="" /></div>
-          <div className="janela j3"><img className="real" src={editor} width="1600" height="905" alt="" /></div>
-          <div className="janela j2"><RascunhoPainel /><img className="real" src={painel} width="1275" height="680" alt="" /></div>
+        <div className="abre-base">
+          <p className="abre-texto"><b>{pessoa.nome} {pessoa.sobrenome}</b><br />{pessoa.papel}</p>
+          <nav className="abre-links" aria-label="Redes e e-mail">
+            <Externo href={pessoa.linkedin}><Linkedin aria-hidden="true" />LinkedIn</Externo>
+            <Externo href={pessoa.github}><Github aria-hidden="true" />GitHub</Externo>
+            <a href={pessoa.mailto}><Mail aria-hidden="true" />E-mail</a>
+          </nav>
+          <p className="abre-texto">{pessoa.resumo}</p>
         </div>
       </section>
 
@@ -170,7 +168,7 @@ export default function Gsap() {
       </section>
 
       <section id="contato" className="con" aria-label="Contato">
-        <h2 aria-label="Vamos conversar"><span className="linha estica" aria-hidden="true">Vamos</span><span className="linha" aria-hidden="true"><Selecao>conversar</Selecao></span></h2>
+        <h2 aria-label="Vamos conversar"><span className="linha estica" aria-hidden="true">Vamos</span><span className="linha" aria-hidden="true"><span className="estica">conversar</span></span></h2>
         <div className="con-corpo">
           <p>{convite}</p>
           <div>

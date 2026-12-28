@@ -1,4 +1,5 @@
-import { Draggable, Flip, gsap, MOVE, ScrollTrigger, SplitText } from "./plugins";
+import { montarAbertura } from "./abertura";
+import { Flip, gsap, MOVE, ScrollTrigger, SplitText } from "./plugins";
 
 /*
  * O CSS sozinho já mostra a página pronta. Tudo aqui parte de um estado inicial
@@ -33,36 +34,11 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
 
     gsap.fromTo(".andamento", { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
 
-    // ---------- abertura: o cursor puxa a alça e o nome abre ----------
-    const nome = q(".abre .estica");
-    const abre = gsap.timeline({ defaults: { ease: "power3.inOut" } });
-    abre
-      .fromTo(nome, { fontVariationSettings: eixo(75, 300) }, { fontVariationSettings: eixo(125), duration: 1.5 }, 0.35)
-      .from(".abre .selecao > i", { scale: 0, duration: 0.3, stagger: 0.05, ease: "back.out(2)" }, 0.1)
-      .from(".abre .cursor", { x: 140, y: 120, opacity: 0, duration: 0.5, ease: "power3.out" }, 0)
-      .to(".abre .cursor", { x: 46, y: 34, duration: 0.6 }, 1.95)
-      .from(".janela", { yPercent: 30, opacity: 0, duration: 0.9, stagger: 0.1, ease: "power3.out" }, 0.7)
-      .from(".janela .rascunho :is(path, rect, circle)", { drawSVG: "0%", duration: 0.8, stagger: { amount: 0.6 } }, 0.9)
-      .fromTo(".janela .rascunho ~ .real", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, stagger: 0.18 }, 2);
-    gsap.utils.toArray<HTMLElement>(q(".janela .real")).forEach((el, i) =>
-      gsap.to(el.parentElement!, { y: () => -window.innerHeight * [0.1, 0.26, 0.18][i], ease: "none", scrollTrigger: { trigger: ".abre", start: "top top", end: "bottom top", scrub: 0.5 } }));
-
-    const puxador = um(".puxador"), palavra = um(".abre .selecao .estica");
-    let inicial = 0;
-    const [arrasto] = Draggable.create(document.createElement("div"), {
-      trigger: puxador, type: "x", cursor: "ew-resize", activeCursor: "ew-resize",
-      onPress() { abre.progress(1); inicial = palavra.offsetWidth; },
-      onDrag() {
-        // Procura a largura de letra que deixa a alça embaixo do ponteiro.
-        const alvo = inicial + this.x - this.startX;
-        let menor = 75, maior = 125;
-        for (let i = 0; i < 7; i++) {
-          const meio = (menor + maior) / 2;
-          palavra.style.fontVariationSettings = eixo(meio);
-          if (palavra.offsetWidth > alvo) maior = meio; else menor = meio;
-        }
-      },
-    });
+    // ---------- abertura: ao rolar, o nome e a estampa se separam ----------
+    limpar.push(montarAbertura(raiz, true));
+    const saida = { trigger: ".abre", start: "top top", end: "bottom top", scrub: 0.4 };
+    gsap.to(".abre h1", { yPercent: -24, ease: "none", scrollTrigger: saida });
+    gsap.to(".malha", { y: () => window.innerHeight * 0.16, ease: "none", scrollTrigger: saida });
 
     // ---------- sobre: a frase se preenche no ritmo da leitura ----------
     SplitText.create(".frase", { type: "words", aria: "none", autoSplit: true, onSplit: (s) => gsap.fromTo(s.words, { opacity: 0.22 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: ".frase", start: "top 78%", end: "bottom 42%", scrub: 0.4 } }) });
@@ -137,7 +113,7 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
       .fromTo(".a-site .real", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power3.inOut" }, "-=0.2");
     gsap.timeline({ scrollTrigger: entra(".arte-predio") })
       .from(".a-predio li", { x: 40, opacity: 0, duration: 0.45, stagger: 0.35, ease: "power3.out" })
-      .from(".acesa", { fill: "#5d3346", duration: 0.3, stagger: 0.35 }, 0.25);
+      .from(".acesa", { fill: "#274c3b", duration: 0.3, stagger: 0.35 }, 0.25);
     gsap.timeline({ scrollTrigger: entra(".arte-lista") })
       .from(".a-lista label", { y: 34, opacity: 0, duration: 0.5, stagger: 0.12, ease: "power3.out" });
 
@@ -161,16 +137,16 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
     // ---------- contato: o cursor abre a palavra e vira a marca ----------
     gsap.timeline({ scrollTrigger: { trigger: ".con", start: "top 55%" } })
       .fromTo(".con .estica", { fontVariationSettings: eixo(75, 300) }, { fontVariationSettings: eixo(118), duration: 1.2, ease: "power3.inOut" })
-      .from(".con .selecao > i", { scale: 0, duration: 0.3, stagger: 0.05 }, 0)
       .from(".selo path", { morphSVG: "M2 2L2 25L8.5 19L13 29L17.5 27L13 17.500L22 17Z", duration: 1.1, ease: "power3.inOut" }, 0.7);
 
     return () => {
       raiz.removeEventListener("focusin", aoFocar);
-      arrasto.kill();
       raiz.classList.remove("viva", "viva-grande");
       limpar.splice(0).forEach((f) => f());
     };
   });
+
+  mm.add("(prefers-reduced-motion: reduce)", () => montarAbertura(raiz, false));
 
   let vivo = true;
   document.fonts.ready.then(() => { if (vivo) ScrollTrigger.refresh(); });
