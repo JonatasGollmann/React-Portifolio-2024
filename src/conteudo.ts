@@ -13,6 +13,7 @@ export const pessoa = {
     ["Trabalho", "Desenvolvedor na Awise"],
     ["Estudo", "Engenharia da Computação"],
     ["Explorando", "IA no design e no código"],
+    ["Gosto de", "Rock clássico, fotografia e natureza"],
   ],
   email: "jonatasgollmann@gmail.com",
   mailto: "mailto:jonatasgollmann@gmail.com?subject=Contato%20pelo%20site",
@@ -95,9 +96,8 @@ export interface Projeto {
   descricao: string;
   tecnologias: string[];
   codigo: string;
-  /** Objeto 3D que representa o projeto no percurso. */
-  objeto: "conversa" | "invasor" | "site" | "predio" | "lista";
-  site?: string;
+  /** Desenho do projeto. Só aparece na página quem tem um. */
+  objeto?: "conversa" | "invasor" | "site";
 }
 
 const repo = (n: string) => `https://github.com/JonatasGollmann/${n}`;
@@ -133,7 +133,6 @@ export const projetos: Projeto[] = [
     descricao: "Cadastro de moradores feito com o framework fullstack Remix.",
     tecnologias: ["Remix", "TypeScript"],
     codigo: repo("Remix-Condiminio-CRUD"),
-    objeto: "predio",
   },
   {
     nome: "Svelte ToDo",
@@ -141,9 +140,18 @@ export const projetos: Projeto[] = [
     descricao: "Lista de tarefas com Svelte, Prisma e Tailwind.",
     tecnologias: ["Svelte", "Prisma", "Tailwind"],
     codigo: repo("Svelte-ToDo-App"),
-    objeto: "lista",
   },
 ];
+
+/** Dados públicos do perfil, conferidos em dezembro de 2026. As linguagens contam a principal de cada repositório próprio. */
+export const perfilGithub = {
+  usuario: "JonatasGollmann",
+  desde: "2021",
+  repositorios: 17,
+  linguagens: [["TypeScript", 4], ["Python", 4], ["CSS", 2], ["PHP", 2], ["JavaScript", 1], ["Svelte", 1], ["HTML", 1]] as [string, number][],
+};
+
+export const diaADia = "Passo boa parte do dia dando vida a designs e criando aplicações que facilitam a rotina de quem usa.";
 
 export const habilidades = ["JavaScript", "TypeScript", "React", "Vue", "Svelte", "Ember", "Tailwind", "Python"];
 export const ferramentas = ["Figma", "Photoshop", "VS Code", "Git", "GitHub"];

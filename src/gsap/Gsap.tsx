@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { Github, Linkedin, Mail } from "lucide-react";
 import logoBlokoto from "../assets/blokoto_logo.svg";
-import { convite, exp, experiencias, ferramentas, habilidades, jogo, pessoa, projetos } from "../conteudo";
+import { convite, diaADia, exp, experiencias, ferramentas, habilidades, jogo, pessoa, projetos } from "../conteudo";
 import { CORUJA } from "../shared/coruja";
 import Marca, { MARCA, PASSARO } from "../shared/Marca";
 import { destino, semMovimento } from "../shared/rota";
@@ -9,12 +9,12 @@ import { animar, type Largura } from "./animar";
 import { LETRAS, noInicio } from "./abertura";
 import { desenhoInicial } from "./azulejos";
 import Estampa from "./Estampa";
-import { Arte } from "./Pecas";
 import Abas from "./Abas";
 import Brasao from "./Brasao";
 import Chamados from "./Chamados";
 import { Chao, Vitrine } from "./Mundo";
 import Oficina from "./Oficina";
+import Projetos from "./Projetos";
 import Retrato from "./Retrato";
 import { manterLugar, voltarAoLugar } from "./lugar";
 import { gsap, ScrollTrigger, useGSAP } from "./plugins";
@@ -164,25 +164,11 @@ export default function Gsap() {
       </div>
 
       <div id="projetos">
-        <section className="pro" aria-label="Projetos">
-          <div className="trilho">
-            <div className="pro-abre"><h2>Projetos</h2><p>Telas ilustrativas, com dados de exemplo.</p></div>
-            {projetos.map((p) => (
-              <article key={p.nome} className="projeto">
-                <Arte tipo={p.objeto} />
-                <div className="legenda">
-                  <h3>{p.nome}</h3>
-                  <div><p>{p.descricao}</p><p className="meta">{p.tecnologias.join(", ")}, {p.ano}</p></div>
-                  <Externo href={p.codigo}>Ver código<span className="sr-only"> de {p.nome}</span></Externo>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <Projetos />
       </div>
 
-      <section className="hab" aria-label="Habilidades">
-        <h2>No dia a dia</h2>
+      <section className="hab" aria-label="No dia a dia">
+        <header><h2>No dia a dia</h2><p>{diaADia}</p></header>
         <ul>{habilidades.map((h) => <li key={h}><span className="tec">{h}</span><span className="onde">{onde(h).join(", ")}</span></li>)}</ul>
         <p>Também uso {ferramentas.slice(0, -1).join(", ")} e {ferramentas[ferramentas.length - 1]}.</p>
       </section>

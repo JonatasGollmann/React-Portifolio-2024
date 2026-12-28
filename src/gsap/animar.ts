@@ -267,39 +267,21 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
     levar(ordem, quadros[0], calendario, 2.02, 0.32, 0.14);
     rotulos(ordem, quadros[0], 2, 2.44);
 
-    // ---------- projetos: trecho horizontal no desktop, pilha no celular ----------
-    const trilho = um(".trilho"), sobra = () => trilho.scrollWidth - window.innerWidth;
-    const anda = grande ? gsap.to(trilho, { x: () => -sobra(), ease: "none", scrollTrigger: { trigger: ".pro", start: "top top", end: () => `+=${sobra()}`, pin: true, scrub: 0.4, invalidateOnRefresh: true } }) : undefined;
-    const entra = (arte: string) => ({ trigger: arte, containerAnimation: anda, start: grande ? "left 88%" : "top 72%", toggleActions: "play none none none" });
-    gsap.timeline({ scrollTrigger: entra(".arte-conversa") })
-      .from(".fala", { y: 26, scale: 0.9, opacity: 0, transformOrigin: (i) => (i % 2 ? "0% 100%" : "100% 100%"), duration: 0.45, stagger: 0.55, ease: "back.out(1.5)" })
-      .from(".regra", { opacity: 0, y: 12, duration: 0.4 }, 1.2);
-    gsap.from(".px", { x: "random(-90, 90)", y: "random(-90, 90)", opacity: 0, duration: 1.1, ease: "power3.out", stagger: { amount: 0.5, from: "random" }, scrollTrigger: entra(".arte-invasor") });
-    gsap.timeline({ scrollTrigger: entra(".arte-site") })
-      .from(".a-site .rascunho > *", { drawSVG: "0%", duration: 0.7, stagger: 0.12, ease: "power2.inOut" })
-      .fromTo(".a-site .real", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power3.inOut" }, "-=0.2");
-    gsap.timeline({ scrollTrigger: entra(".arte-predio") })
-      .from(".a-predio li", { x: 40, opacity: 0, duration: 0.45, stagger: 0.35, ease: "power3.out" })
-      .from(".acesa", { fill: "#274c3b", duration: 0.3, stagger: 0.35 }, 0.25);
-    gsap.timeline({ scrollTrigger: entra(".arte-lista") })
-      .from(".a-lista label", { y: 34, opacity: 0, duration: 0.5, stagger: 0.12, ease: "power3.out" });
+    // ---------- projetos: faixa curta. O gato do GitHub se desenha e cada prévia ganha vida uma vez ----------
+    gsap.timeline({ scrollTrigger: { trigger: ".pro", start: "top 68%" } })
+      .from(".gato path", { drawSVG: "0%", duration: 1, stagger: 0.15, ease: "power2.inOut" }, 0)
+      .from(".perfil", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.1)
+      .from(".avatar path", { yPercent: -120, duration: 0.6, ease: "bounce.out" }, 0.45)
+      .from(".linguas i", { scale: 0, duration: 0.35, stagger: 0.045, ease: "back.out(2)" }, 0.5)
+      .from(".repo", { y: 50, opacity: 0, duration: 0.7, stagger: 0.12, ease: "power3.out" }, 0.3);
+    const entra = (arte: string) => ({ trigger: arte, start: "top 78%" });
+    gsap.from(".fala", { y: 20, scale: 0.9, opacity: 0, transformOrigin: (i) => (i ? "0% 100%" : "100% 100%"), duration: 0.45, delay: 0.5, stagger: 0.6, ease: "back.out(1.5)", scrollTrigger: entra(".arte-conversa") });
+    gsap.timeline({ delay: 0.5, scrollTrigger: entra(".arte-site") })
+      .from(".a-site .rascunho > *", { drawSVG: "0%", duration: 0.5, stagger: 0.08, ease: "power2.inOut" })
+      .fromTo(".a-site .real", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.inOut" }, "-=0.2");
 
-    // Quem navega pelo teclado precisa que o trilho leve até o item em foco.
-    const aoFocar = (e: FocusEvent) => {
-      const alvo = (e.target as HTMLElement).closest<HTMLElement>(".projeto");
-      if (!alvo || !anda || !(e.target as HTMLElement).matches(":focus-visible")) return;
-      const st = anda.scrollTrigger!;
-      um(".pro").scrollLeft = 0;
-      const x = gsap.utils.clamp(0, sobra(), alvo.offsetLeft - (window.innerWidth - alvo.offsetWidth) / 2);
-      st.scroll(st.start + (x / sobra()) * (st.end - st.start));
-    };
-    raiz.addEventListener("focusin", aoFocar);
-
-    // ---------- habilidades: cada nome abre ao chegar ----------
-    (q(".hab li") as HTMLElement[]).forEach((li) => {
-      gsap.fromTo(li.querySelector(".tec"), { fontVariationSettings: eixo(75, 300) }, { fontVariationSettings: eixo(112, 520), ease: "none", scrollTrigger: { trigger: li, start: "top 96%", end: "top 58%", scrub: 0.4 } });
-      gsap.from(li.querySelector(".onde"), { opacity: 0, x: 24, duration: 0.6, ease: "power3.out", scrollTrigger: { trigger: li, start: "top 82%" } });
-    });
+    // ---------- no dia a dia ----------
+    gsap.from(".hab li", { y: 24, opacity: 0, duration: 0.5, stagger: 0.05, ease: "power3.out", scrollTrigger: { trigger: ".hab ul", start: "top 86%" } });
 
     // ---------- contato: o cursor abre a palavra e vira a marca ----------
     gsap.timeline({ scrollTrigger: { trigger: ".con", start: "top 55%" } })
@@ -307,7 +289,6 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
       .from(".selo path", { morphSVG: "M2 2L2 25L8.5 19L13 29L17.5 27L13 17.500L22 17Z", duration: 1.1, ease: "power3.inOut" }, 0.7);
 
     return () => {
-      raiz.removeEventListener("focusin", aoFocar);
       raiz.classList.remove("viva", "viva-grande");
       limpar.splice(0).forEach((f) => f());
     };
