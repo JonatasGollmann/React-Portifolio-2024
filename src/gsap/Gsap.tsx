@@ -2,25 +2,28 @@ import { ReactNode, useEffect, useRef, useState } from "react";
 import { Github, Linkedin, Mail } from "lucide-react";
 import logoBlokoto from "../assets/blokoto_logo.svg";
 import { convite, exp, experiencias, ferramentas, habilidades, jogo, pessoa, projetos } from "../conteudo";
+import { CORUJA } from "../shared/coruja";
 import Marca, { MARCA, PASSARO } from "../shared/Marca";
 import { destino, semMovimento } from "../shared/rota";
-import { animar, trocarTela, type Largura } from "./animar";
+import { animar, type Largura } from "./animar";
 import { LETRAS, noInicio } from "./abertura";
 import { desenhoInicial } from "./azulejos";
 import Estampa from "./Estampa";
 import { Arte } from "./Pecas";
+import Abas from "./Abas";
+import Brasao from "./Brasao";
+import Chamados from "./Chamados";
 import { Chao, Vitrine } from "./Mundo";
+import Oficina from "./Oficina";
 import Retrato from "./Retrato";
+import { manterLugar, voltarAoLugar } from "./lugar";
 import { gsap, ScrollTrigger, useGSAP } from "./plugins";
 import "./gsap.css";
 
 const Externo = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
-const Pontos = ({ itens }: { itens: string[] }) => <ul className="pontos">{itens.map((p) => <li key={p}>{p}</li>)}</ul>;
 
 /** Onde cada tecnologia aparece neste portfólio. */
 const onde = (t: string) => [...experiencias.filter((e) => e.tecnologias.includes(t)).map((e) => e.empresa), ...projetos.filter((p) => p.tecnologias.includes(t)).map((p) => p.nome)];
-
-const LARGURAS: [Largura, string][] = [["mesa", "Computador"], ["tablet", "Tablet"], ["celular", "Celular"]];
 
 export default function Gsap() {
   const raiz = useRef<HTMLDivElement>(null);
@@ -33,13 +36,15 @@ export default function Gsap() {
     let vivo = true;
     document.fonts.ready.then(() => {
       const alvo = vivo && destino.id && document.getElementById(destino.id);
-      if (!alvo) return;
+      if (!alvo) { if (vivo) voltarAoLugar(); return; }
       destino.id = "";
       ScrollTrigger.refresh();
       window.scrollTo(0, alvo.getBoundingClientRect().top + window.scrollY);
     });
     return () => { vivo = false; };
   }, []);
+
+  useEffect(manterLugar, []);
 
   const ir = (id: string) => {
     const y = id ? document.getElementById(id)!.getBoundingClientRect().top + window.scrollY : 0;
@@ -88,10 +93,35 @@ export default function Gsap() {
           <dl className="agora" aria-label="Agora">{pessoa.agora.map(([o, q]) => <div key={o}><dt>{o}</dt><dd>{q}</dd></div>)}</dl>
         </div>
         <Retrato />
-        <Chao />
       </section>
 
       <div id="trabalho">
+        <section className="awi" aria-label="Awise">
+          <svg className="rastro" aria-hidden="true"><path /><path /></svg>
+          <div className="dizer">
+            <h2 className="awi-nome"><svg className="passaro" viewBox="60 60 1480 890" aria-hidden="true"><path d={CORUJA.corpo} /><path className="asa" d={CORUJA.asa} /></svg><span className="awi-letras">{awise.empresa}</span></h2>
+            <p className="blk-frase">{awise.resumo.split(". ")[0]}.</p>
+            <p>{awise.resumo.split(". ").slice(1).join(". ")}</p>
+            <p className="meta">{awise.cargo}, {awise.periodo.toLowerCase()}</p>
+            <a className="acao acao-a" href="https://www.useawise.com/" target="_blank" rel="noopener noreferrer">
+              Conhecer a Awise
+              <span className="acao-icone" aria-hidden="true"><svg viewBox="60 60 1480 890"><path d={PASSARO} /></svg></span>
+            </a>
+          </div>
+          <div className="vitrine oficina">
+            <Abas nomes={awise.etapas!} />
+            <Oficina largura={largura} />
+            <p className="sr-only">A tela é ilustrativa, com dados de exemplo.</p>
+            <dl className="cenas">
+              {awise.pontos.map((p, i) => <div key={p} className="cena legenda-a"><dt>{awise.etapas![i]}</dt><dd>{p}</dd></div>)}
+            </dl>
+          </div>
+        </section>
+      </div>
+
+      <div className="solo"><Chao /></div>
+
+      <div>
         <section className="blk" aria-label="Blokoto">
           <div className="dizer">
             <h2><img src={logoBlokoto} alt="Blokoto" /></h2>
@@ -112,40 +142,22 @@ export default function Gsap() {
 
       <div>
         <section className="sau" aria-label="Secretaria de Saúde">
-          <div className="faixa" aria-hidden="true"><p>Tempo de resposta aos chamados técnicos</p></div>
-          <div className="livre">
-            <p className="conta"><span className="sr-only">90%</span><span aria-hidden="true"><b className="n">90</b>%</span></p>
-            <p className="menos">menos tempo de resposta aos chamados técnicos</p>
-            <div className="sau-texto">
-              <div><h2>{saude.empresa}</h2><p className="meta">{saude.cargo}<br />{saude.periodo}</p></div>
-              <div><p>{saude.resumo}</p><Pontos itens={saude.pontos.slice(1)} /></div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div id="awise">
-        <section className="awi" aria-label="Awise">
           <div className="dizer">
-            <h2>{awise.empresa}</h2>
-            <p className="meta">{awise.cargo}, {awise.periodo.toLowerCase()}</p>
-            <p>{awise.resumo}</p>
-            <Pontos itens={awise.pontos} />
+            <Brasao />
+            <h2>{saude.empresa}</h2>
+            <p className="blk-frase">{saude.resumo.split(". ")[0]}.</p>
+            <p>{saude.resumo.split(". ").slice(1).join(". ")}</p>
+            <p className="meta">{saude.cargo}<br />{saude.periodo}</p>
           </div>
-          <div className="oficina">
-            <div className="larguras" role="group" aria-label="Largura da tela de exemplo">
-              {LARGURAS.map(([l, nome]) => <button key={l} aria-pressed={largura === l} onClick={() => trocarTela(raiz.current!, l, setLargura)}>{nome}</button>)}
-            </div>
-            <div className="palco" aria-hidden="true">
-              <div className="tela mesa">
-                <div className="t topo-t"><svg viewBox="0 0 1600 1010"><path d={PASSARO} /></svg><s /><s /><s /></div>
-                <div className="t lado"><s /><s /><s /><s /></div>
-                <div className="t capa"><s /><s /><em /></div>
-                <div className="t c1"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" /><path d="M20 6a14 14 0 0 1 14 14" /></svg><s /><s /></div>
-                <div className="t c2"><svg viewBox="0 0 40 40"><path d="M5 30l9-11 8 6 13-16" /></svg><s /><s /></div>
-                <div className="t c3"><svg viewBox="0 0 40 40"><path d="M7 33V21M16 33V11M25 33V17M34 33V7" /></svg><s /><s /></div>
-                <div className="t rol"><s /><s /><s /></div>
-              </div>
+          <div className="vitrine">
+            <Abas nomes={saude.etapas!} />
+            <div className="cenas">
+              {saude.pontos.map((p, i) => (
+                <figure key={p} className="cena">
+                  <Chamados etapa={i} />
+                  <figcaption><strong>{saude.etapas![i]}</strong><span>{p}{i === 0 && " De cada dez minutos de espera, sobrou um."}</span></figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </section>

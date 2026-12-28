@@ -28,6 +28,8 @@ export interface Experiencia {
   ano: string;
   resumo: string;
   pontos: string[];
+  /** Nome curto de cada ponto, para as abas. */
+  etapas?: string[];
   tecnologias: string[];
 }
 
@@ -38,12 +40,14 @@ export const experiencias: Experiencia[] = [
     cargo: "Desenvolvedor",
     periodo: "Desde abril de 2025",
     ano: "2025",
-    resumo: "Entrei como estagiário e hoje sou desenvolvedor. Crio aplicações web eficientes e escaláveis com a equipe.",
+    resumo: "Entrei como estagiário e hoje sou desenvolvedor. A Awise é um sistema de gestão para lojas, com vendas, estoque, catálogo, WhatsApp e IA no mesmo lugar. Hoje planejo as novas telas, padronizo a interface e tenho mais responsabilidade em cada entrega.",
     pontos: [
-      "Interfaces e features responsivas e interativas com Vue, Ember, TypeScript, Tailwind e SCSS.",
-      "Correção de bugs e melhorias em aplicações existentes.",
-      "Trabalho lado a lado com outros devs para garantir a melhor experiência do usuário.",
+      "Planejamento e desenvolvimento de novas telas, responsivas, com Vue, Ember, TypeScript, Tailwind e SCSS.",
+      "Refatoração de telas legadas e padronização do sistema, com melhorias de UI e UX.",
+      "Correção de bugs e melhorias em aplicações existentes, lado a lado com outros devs.",
+      "Uso de IA no planejamento, no desenvolvimento e na otimização.",
     ],
+    etapas: ["Novas telas", "Telas legadas", "Correções", "IA no dia a dia"],
     tecnologias: ["Vue", "Ember", "TypeScript", "Tailwind", "SCSS"],
   },
   {
@@ -52,12 +56,13 @@ export const experiencias: Experiencia[] = [
     cargo: "Estagiário em TI",
     periodo: "Junho de 2024 a abril de 2025",
     ano: "2024",
-    resumo: "A secretaria não tinha um setor de TI estruturado. Comecei organizando os processos.",
+    resumo: "A secretaria não tinha um setor de TI estruturado. Organizei as peças e os chamados, montei o fluxo de manutenção e o cadastro de tudo o que era feito. No dia a dia, também fazia a manutenção dos equipamentos.",
     pontos: [
       "Tempo de resposta aos chamados técnicos reduzido em 90%.",
       "Processos de TI organizados e documentados, mais fáceis de acompanhar.",
       "Padrão de manutenção preventiva, com menos falhas e equipamentos que duram mais.",
     ],
+    etapas: ["Chamados", "Processos", "Manutenção"],
     tecnologias: [],
   },
   {

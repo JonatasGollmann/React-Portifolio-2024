@@ -1,5 +1,6 @@
 import editor from "../assets/blokoto/editor-colaborativo.webp";
 import { LAIR } from "../blokoto/lair";
+import Abas from "./Abas";
 import { RascunhoPainel } from "./Pecas";
 
 // Cada letra é um bloco: n e a são o fundo da seção, as outras vêm do logo do Blokoto. Ponto é espaço vazio.
@@ -33,9 +34,7 @@ const Pessoinha = ({ id }: { id: string }) => (
 /** O jogo e as ferramentas. No computador é um quadro só, com abas que enchem conforme a rolagem. */
 export const Vitrine = () => (
   <div className="vitrine">
-    <div className="abas" role="group" aria-label="Partes do projeto">
-      {CENAS.map(({ id, nome }) => <button key={id} type="button">{nome}<i aria-hidden="true"><b /></i></button>)}
-    </div>
+    <Abas nomes={CENAS.map((c) => c.nome)} />
     <div className="cenas">
       {CENAS.map(({ id, nome, src, texto, alt }) => (
         <figure key={id} className={`cena c-${id}`}>
