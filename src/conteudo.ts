@@ -68,13 +68,19 @@ export const experiencias: Experiencia[] = [
     ano: "2022",
     resumo: "Um jogo de construção de mundos. Desenvolvo as ferramentas que a equipe usa para cuidar dele.",
     pontos: [
-      "Desenvolvimento das ferramentas administrativas do jogo, o Blokoto Administration Panel.",
+      "Desenvolvimento das ferramentas administrativas do jogo, como o Lair, o painel de moderação.",
       "Design e implementação de novas funcionalidades no site.",
       "Organização e planejamento do projeto e da comunidade.",
     ],
     tecnologias: ["Svelte"],
   },
 ];
+
+export const jogo = {
+  frase: "Um jogo em que quem joga constrói os mundos.",
+  texto: "O Blokoto é uma sandbox online da Moonaut, um estúdio brasileiro. Cada pessoa monta seus mapas e avatares com blocos e publica para a comunidade jogar.",
+  papel: "Eu cuido dos bastidores: desenvolvo as ferramentas que a equipe usa e novidades para o site.",
+};
 
 export const exp = (id: Experiencia["id"]) => experiencias.find((e) => e.id === id)!;
 

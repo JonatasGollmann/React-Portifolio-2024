@@ -48,31 +48,54 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
     gsap.from(".corrido", { y: 40, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".corrido", start: "top 88%" } });
     gsap.from(".agora div", { y: 24, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.1, scrollTrigger: { trigger: ".agora", start: "top 92%" } });
 
-    // ---------- Blokoto: rascunho, painel pronto e o jogo que ele cuida ----------
-    const tracos = q(".blk .rascunho :is(path, rect)");
-    const realce = (tl: gsap.core.Timeline, itens: HTMLElement[], i: number, quando: number) => {
-      tl.to(itens[i], { opacity: 1, duration: 0.25 }, quando);
-      if (i) tl.to(itens[i - 1], { opacity: 0.55, duration: 0.25 }, quando);
+    // ---------- Blokoto: os blocos fazem o chão, o rascunho vira painel e o jogo se monta ----------
+    const blocos = q(".bloco");
+    gsap.from(blocos, { yPercent: -170, scale: 0.7, opacity: 0, ease: "power2.in", stagger: (i) => (blocos[i].offsetTop ? 0 : 0.5) + Math.random() * 0.7, scrollTrigger: { trigger: ".chao", start: "top 98%", end: "bottom 62%", scrub: 0.4 } });
+    SplitText.create(".blk-frase", { type: "words", aria: "none", autoSplit: true, onSplit: (s) => gsap.fromTo(s.words, { opacity: 0.25 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: ".blk", start: "top 62%", end: "top 8%", scrub: 0.4 } }) });
+    /** A pessoinha sobe, pisca e cresce até a cabeça dela virar o quadro: dentro dela já está a próxima imagem. */
+    const lugar = (s: number, y: number) => `translate(${735 - 12 * s} ${y - 8.5 * s}) scale(${s})`;
+    const abrir = (tl: gsap.core.Timeline, cena: Element, em: number) => {
+      const janela = cena.querySelector(".janela"), corpo = cena.querySelectorAll(".p-move"), olhos = cena.querySelector(".p-olhos");
+      gsap.set(cena.querySelector(".pessoinha"), { visibility: "visible" });
+      tl.set(janela, { clipPath: `url(#${cena.querySelector("clipPath")!.id})` }, 0)
+        .fromTo(corpo, { attr: { transform: lugar(20, 920) } }, { attr: { transform: lugar(20, 512) }, duration: 0.16, ease: "back.out(1.3)" }, em)
+        .to(olhos, { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.03, repeat: 1, yoyo: true, ease: "none" }, em + 0.17)
+        .to(corpo, { attr: { transform: lugar(200, 392) }, duration: 0.26, ease: "power2.in" }, em + 0.24)
+        .to(olhos, { opacity: 0, duration: 0.08, ease: "none" }, em + 0.26)
+        .set(janela, { clipPath: "none" }, em + 0.51);
+      if (!cena.matches(".c-painel")) return;
+      // O painel chega como rascunho, e uma varredura o troca pela tela pronta.
+      tl.from(q(".esboco :is(path, rect)"), { drawSVG: "0%", duration: 0.2, stagger: 0.003, ease: "none" }, em + 0.2)
+        .fromTo(".c-painel img", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.24, ease: "none" }, em + 0.58)
+        .fromTo(".varre", { left: "0%", opacity: 0 }, { left: "100%", opacity: 1, duration: 0.24, ease: "none" }, em + 0.58)
+        .to(".varre", { opacity: 0, duration: 0.02 }, em + 0.82);
     };
-    gsap.from(tracos, { drawSVG: "0%", stagger: 0.04, ease: "none", scrollTrigger: { trigger: ".blk .mosaico", start: "top 85%", end: grande ? "top 15%" : "top 35%", scrub: 0.4 } });
-    const revela = (tl: gsap.core.Timeline, em: number) => tl
-      .fromTo(".painel .real", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "none" }, em)
-      .fromTo(".varre", { left: "0%", opacity: 1 }, { left: "100%", duration: 1, ease: "none" }, em)
-      .to(".varre", { opacity: 0, duration: 0.05 }, em + 1);
+    const cenas = q(".cena");
     if (grande) {
-      const itens = q(".blk .pontos li") as HTMLElement[];
-      gsap.set(itens, { opacity: 0.55 });
-      const tl = gsap.timeline({ scrollTrigger: { trigger: ".blk", start: "top top", end: "+=230%", pin: true, scrub: 0.5, invalidateOnRefresh: true } });
-      realce(tl, itens, 0, 0);
-      revela(tl, 0.1);
-      tl.fromTo(".painel", { scale: () => um(".mosaico").offsetWidth / um(".painel").offsetWidth }, { scale: 1, duration: 1.1, ease: "power2.inOut" }, 1.5);
-      tl.from(".jogo", { x: (i) => [260, -60, 260][i], y: (i) => [-60, 240, 240][i], opacity: 0, duration: 1, stagger: 0.12, ease: "power2.out" }, 1.7);
-      realce(tl, itens, 1, 1.8);
-      realce(tl, itens, 2, 2.6);
-      tl.to({}, { duration: 0.6 });
+      // Cada aba vale um trecho igual da rolagem, e a barra dela enche do começo ao fim: sempre há algo andando.
+      const abas = q(".abas button") as HTMLElement[], legendas = q(".cena figcaption");
+      abrir(gsap.timeline({ scrollTrigger: { trigger: ".vitrine", start: "top 80%", end: "top 24%", scrub: 0.4 } }), cenas[0], 0);
+      const marcar = (n: number) => abas.forEach((a, i) => { if (i === n) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: ".blk", start: "top top", end: "+=300%", pin: true, scrub: 0.3, invalidateOnRefresh: true },
+        onUpdate: () => marcar(Math.min(cenas.length - 1, Math.floor(tl.time() + 0.001))),
+      });
+      cenas.forEach((c, i) => {
+        tl.fromTo(abas[i].querySelector("b"), { scaleX: 0 }, { scaleX: 1, duration: 1, ease: "none" }, i);
+        tl.fromTo(c.querySelector("img"), { scale: 1.05 }, { scale: 1, duration: 1, ease: "none" }, i);
+        if (!i) return;
+        abrir(tl, c, i);
+        tl.to(legendas[i - 1], { opacity: 0, y: -14, duration: 0.1, ease: "power1.in" }, i).fromTo(legendas[i], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, i + 0.1);
+      });
+      marcar(0);
+      const ir = abas.map((_, i) => () => {
+        const { start, end } = tl.scrollTrigger!;
+        gsap.to(window, { scrollTo: { y: start + ((end - start) * (i + 0.8)) / cenas.length, autoKill: true }, duration: 0.9, ease: "power2.inOut" });
+      });
+      abas.forEach((a, i) => a.addEventListener("click", ir[i]));
+      limpar.push(() => abas.forEach((a, i) => { a.removeEventListener("click", ir[i]); a.removeAttribute("aria-current"); }));
     } else {
-      revela(gsap.timeline({ scrollTrigger: { trigger: ".painel", start: "top 60%", end: "top 15%", scrub: 0.5 } }), 0);
-      gsap.from(".jogo", { y: 60, opacity: 0, stagger: 0.12, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: ".jogo", start: "top 88%" } });
+      cenas.forEach((c) => abrir(gsap.timeline({ scrollTrigger: { trigger: c, start: "top 88%", end: "top 22%", scrub: 0.4 } }), c, 0));
     }
 
     // ---------- Saúde: a faixa encolhe para um décimo e a conta é o espaço que ela liberou ----------

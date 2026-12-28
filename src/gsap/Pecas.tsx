@@ -3,17 +3,21 @@ import { gsap, MOVE } from "./plugins";
 import domAlberto from "../assets/dom-alberto.webp";
 import type { Projeto } from "../conteudo";
 
-/** Rascunho do painel do Blokoto, traçado sobre a tela verdadeira (1275 x 680). */
+/** Rascunho do painel do Lair, traçado sobre a tela verdadeira (1470 x 784). */
 export function RascunhoPainel() {
   return (
-    <svg className="rascunho" viewBox="0 0 1275 680" aria-hidden="true">
-      <path d="M590 21h95" />
-      <rect x="605" y="95" width="64" height="64" rx="8" />
-      <path d="M508 187h258M590 208h95" />
-      {[0, 1, 2, 3, 4, 5].map((i) => {
-        const x = 126 + (i % 3) * 349, y = 274 + Math.floor(i / 3) * 184;
-        return <g key={i}><rect x={x} y={y} width="324" height="158" rx="8" /><rect x={x + 141} y={y + 24} width="42" height="42" rx="8" /><path d={`M${x + 118} ${y + 95}h88M${x + 46} ${y + 121}h232`} /></g>;
-      })}
+    <svg className="rascunho" viewBox="0 0 1470 784" aria-hidden="true">
+      <path d="M222 4V784" />
+      <rect x="18" y="14" width="104" height="26" rx="6" /><rect x="10" y="106" width="200" height="34" rx="10" />
+      <path d="M22 73h72M22 197h80M22 231h134M22 305h64M22 339h80M22 413h76M22 447h88M22 481h86" />
+      <rect x="299" y="37" width="1117" height="224" rx="14" /><path d="M331 96h300M331 131h360M331 151h110" />
+      <rect x="331" y="185" width="169" height="36" rx="10" /><rect x="508" y="185" width="124" height="36" rx="10" />
+      <path d="M1133 260l22-70v-80l100-14 14 94 16 70" />
+      <rect x="299" y="285" width="1117" height="88" rx="14" /><path d="M577 285v88M856 285v88M1135 285v88M315 341h16M594 341h16M873 341h16M1152 341h16" />
+      <rect x="299" y="397" width="752" height="386" rx="14" /><path d="M299 445h752M315 740h706" />
+      {[36, 105, 70, 140, 105, 36, 140, 105, 244, 105, 105, 105, 105, 209].map((h, i) => <rect key={i} x={327 + i * 48.8} y={740 - h} width="24" height={h} />)}
+      <rect x="1075" y="397" width="340" height="386" rx="14" /><path d="M1075 445h340" />
+      {[308, 256, 179, 179, 179, 102].map((w, i) => <path key={i} d={`M1091 ${471 + i * 54}h110M1091 ${491 + i * 54}h${w}`} />)}
     </svg>
   );
 }

@@ -1,18 +1,15 @@
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { Github, Linkedin, Mail } from "lucide-react";
-import painel from "../assets/blokoto/painel.webp";
-import editor from "../assets/blokoto/editor-colaborativo.webp";
-import mundos from "../assets/blokoto/mundos.webp";
-import portais from "../assets/blokoto/portais.webp";
 import logoBlokoto from "../assets/blokoto_logo.svg";
-import { convite, exp, experiencias, ferramentas, habilidades, pessoa, projetos } from "../conteudo";
+import { convite, exp, experiencias, ferramentas, habilidades, jogo, pessoa, projetos } from "../conteudo";
 import Marca, { MARCA, PASSARO } from "../shared/Marca";
 import { destino, semMovimento } from "../shared/rota";
 import { animar, trocarTela, type Largura } from "./animar";
 import { LETRAS, noInicio } from "./abertura";
 import { desenhoInicial } from "./azulejos";
 import Estampa from "./Estampa";
-import { Arte, RascunhoPainel } from "./Pecas";
+import { Arte } from "./Pecas";
+import { Chao, Vitrine } from "./Mundo";
 import Retrato from "./Retrato";
 import { gsap, ScrollTrigger, useGSAP } from "./plugins";
 import "./gsap.css";
@@ -91,23 +88,25 @@ export default function Gsap() {
           <dl className="agora" aria-label="Agora">{pessoa.agora.map(([o, q]) => <div key={o}><dt>{o}</dt><dd>{q}</dd></div>)}</dl>
         </div>
         <Retrato />
+        <Chao />
       </section>
 
       <div id="trabalho">
         <section className="blk" aria-label="Blokoto">
           <div className="dizer">
             <h2><img src={logoBlokoto} alt="Blokoto" /></h2>
+            <p className="blk-frase">{jogo.frase}</p>
+            <p>{jogo.texto}</p>
+            <p>{jogo.papel}</p>
             <p className="meta">{blokoto.cargo}, {blokoto.periodo}</p>
-            <p>{blokoto.resumo}</p>
-            <Pontos itens={blokoto.pontos} />
-            <a className="acao" href="#/blokoto">Conhecer o Blokoto</a>
+            <a className="acao" href="#/blokoto">
+              Conhecer o Blokoto
+              <span className="acao-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path className="a-cabeca" d="M7 3.5h10v10H7z" /><path className="a-olhos" d="M10 7.5v2M14 7.5v2" /><path className="a-ombros" d="M4 21.5v-2l2.5-2.5h11l2.5 2.5v2" /></svg>
+              </span>
+            </a>
           </div>
-          <div className="mosaico">
-            <div className="peca painel"><RascunhoPainel /><img className="real" src={painel} width="1275" height="680" alt="Painel administrativo do Blokoto, com usuários, suporte, ferramentas, time e mensagens" /><span className="varre" aria-hidden="true" /></div>
-            <img className="peca jogo" src={editor} width="1600" height="905" alt="Ilha do Blokoto vista de cima, com árvores e uma montanha" />
-            <img className="peca jogo" src={mundos} width="1536" height="1024" alt="Três mundos do Blokoto em cores diferentes" />
-            <img className="peca jogo" src={portais} width="1000" height="752" alt="Personagem do Blokoto entre dois portais azuis" />
-          </div>
+          <Vitrine />
         </section>
       </div>
 

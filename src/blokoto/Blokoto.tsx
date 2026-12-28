@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Calendar, Handshake, LogOut, MessagesSquare, Shield, UserCog } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import logo from "../assets/blokoto_logo.svg";
-import painel from "../assets/blokoto/painel.webp";
 import mundos from "../assets/blokoto/mundos.webp";
 import caverna from "../assets/blokoto/caverna.webp";
 import spawnpoint from "../assets/blokoto/spawnpoint.webp";
@@ -13,9 +12,10 @@ import editor from "../assets/blokoto/editor-colaborativo.webp";
 import bandeira from "../assets/blokoto/bandeira.webp";
 import salto from "../assets/blokoto/salto.mp4";
 import tiro from "../assets/blokoto/tiro.mp4";
-import { exp } from "../conteudo";
+import { exp, jogo } from "../conteudo";
 import { semMovimento } from "../shared/rota";
 import Construtor from "./Construtor";
+import { LAIR } from "./lair";
 import "./blokoto.css";
 
 interface Quadro { quando: string; titulo: string; texto: string; img?: string; video?: string; alt: string }
@@ -32,16 +32,6 @@ const quadros: Quadro[] = [
   { quando: "Outubro de 2025", titulo: "Alpha 1.1: luz e névoa", texto: "Novas luzes e controle total do céu mudam o clima de cada mundo.", img: luzes, alt: "Corredor de tijolos iluminado de azul e vermelho" },
   { quando: "Março de 2026", titulo: "Alpha 1.2: construir junto", texto: "Edição colaborativa: amigos entram no mesmo mapa para editar.", img: editor, alt: "Ilha do Blokoto sendo editada por mais de um jogador" },
   { quando: "Março de 2026", titulo: "Bandeira de vitória", texto: "Marca o fim da rota e liga um cronômetro para quem gosta de recorde.", img: bandeira, alt: "Jogadores ao lado da bandeira vermelha no alto de uma rocha" },
-];
-
-// Os módulos são os que aparecem na tela do painel.
-const modulos = [
-  { nome: "Usuários", texto: "Consultar as informações de quem joga.", Icone: UserCog, x: 22.4, y: 51.8 },
-  { nome: "Suporte e reports", texto: "Acompanhar tickets e denúncias.", Icone: Handshake, x: 49.8, y: 51.8 },
-  { nome: "Ferramentas", texto: "Criar notícias, eventos e emblemas.", Icone: Calendar, x: 77.2, y: 51.8 },
-  { nome: "Time", texto: "Ver a própria equipe.", Icone: Shield, x: 22.4, y: 78.8 },
-  { nome: "Mensagens e lembretes", texto: "Recados internos da equipe.", Icone: MessagesSquare, x: 49.8, y: 78.8 },
-  { nome: "Sair", texto: "Encerrar a sessão com um clique.", Icone: LogOut, x: 77.2, y: 78.8 },
 ];
 
 function Video({ src, alt }: { src: string; alt: string }) {
@@ -61,7 +51,7 @@ function Video({ src, alt }: { src: string; alt: string }) {
 
 export default function Blokoto() {
   const filme = useRef<HTMLOListElement>(null);
-  const [modulo, setModulo] = useState(0);
+  const [tela, setTela] = useState(0);
   const [borda, setBorda] = useState({ ini: true, fim: false });
   const eu = exp("blokoto");
 
@@ -98,18 +88,16 @@ export default function Blokoto() {
       <section className="b-papel">
         <div className="b-papel-texto">
           <h2>O que eu faço lá</h2>
-          <p>{eu.cargo}, {eu.periodo.toLowerCase()}. {eu.resumo}</p>
+          <p>{eu.cargo}, {eu.periodo.toLowerCase()}. {jogo.papel}</p>
           <ul>{eu.pontos.map((p) => <li key={p}>{p}</li>)}</ul>
         </div>
         <div className="b-painel">
           <div className="b-painel-tela">
-            <img src={painel} alt="Tela inicial do Blokoto Administration Panel, com seis módulos" width={1275} height={680} loading="lazy" />
-            <span className="b-foco" style={{ left: `${modulos[modulo].x}%`, top: `${modulos[modulo].y}%` }} aria-hidden="true"><i /><i /><i /><i /></span>
+            {LAIR.map(({ id, src, alt }, i) => <img key={id} src={src} alt={alt} width={1470} height={784} loading="lazy" hidden={i !== tela} />)}
           </div>
-          <div className="b-modulos" role="group" aria-label="Módulos do painel">
-            {modulos.map(({ nome, texto, Icone }, i) => (
-              <button key={nome} aria-pressed={i === modulo} onClick={() => setModulo(i)} onMouseEnter={() => setModulo(i)} onFocus={() => setModulo(i)}>
-                <Icone size={22} aria-hidden="true" />
+          <div className="b-modulos" role="group" aria-label="Telas do Lair">
+            {LAIR.map(({ id, nome, texto }, i) => (
+              <button key={id} aria-pressed={i === tela} onClick={() => setTela(i)} onMouseEnter={() => setTela(i)} onFocus={() => setTela(i)}>
                 <span><strong>{nome}</strong>{texto}</span>
               </button>
             ))}
