@@ -46,8 +46,20 @@
 .g .real { position: relative; }
 
 /* sobre */
-.g .sobre { padding-block: clamp(100px, 20svh, 200px); display: grid; grid-template-columns: 2.3fr 1fr; gap: 6vw; align-items: end; z-index: 1; background: var(--papel); }
-.g .frase { font-size: clamp(34px, 5vw, 80px); line-height: 1.06; letter-spacing: -.035em; font-weight: 480; }
+.g .sobre { min-height: 118svh; padding-block: calc(12.5vw + 40px) clamp(90px, 14svh, 150px); display: grid; grid-template-columns: 1.55fr 1fr; gap: 7vw; align-items: center; z-index: 1; background: var(--papel); }
+.g .sobre-texto { display: grid; gap: clamp(28px, 5svh, 52px); } .g .sobre .corrido { text-wrap: pretty; max-width: 34em; font-size: 18px; }
+.g .retrato { width: 100%; max-width: 66svh; justify-self: end; }
+.g .retrato svg { display: block; width: 100%; overflow: visible; cursor: pointer; }
+.g .r-fundo { fill: var(--salvia); } .g .r-tela { fill: var(--tinta); } .g .r-a { fill: #8fc7a3; } .g .r-b { fill: #4d8f70; } .g .r-c { fill: var(--manteiga); }
+.g .r-cursor { fill: #f3f8f0; opacity: 0; } .g .r-camisa { fill: var(--folha); } .g .r-gola { fill: #1f5540; } .g .r-pele { fill: #f3dfb6; } .g .r-sombra { fill: #dcbf8a; } .g .r-cabelo { fill: #4a2d1c; } .g .r-nuca { fill: #38200f; } .g .r-lado { fill: #8a6445; } .g .r-fade0 { fill: #7d5940; } .g .r-fade1 { fill: #ab8560; } .g .r-fade2 { fill: #d2b080; }
+.g :is(.r-mecha, .r-boca, .r-dobra, .r-brilho, .r-armacao) { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.g .r-mecha { stroke: #6f4629; } .g .r-boca { stroke: #a2603f; } .g .r-dobra { stroke: #1f5540; } .g .r-lente { fill: #faecca; } .g .r-palpebra { fill: none; stroke: #0a2219; stroke-width: 2.4; stroke-linecap: round; } .g .r-brilho { stroke: #fff; } .g .r-armacao { stroke: #0a2219; stroke-width: 3.2; }
+.g .r-olhos { fill: #0a2219; } .g .r-capacete { fill: #64802a; } .g .r-escuro { fill: #0d2a20; } .g .r-aceso { fill: #f0dc94; } .g :is(.r-abre, .r-dentro) { opacity: 0; }
+.g .agora { width: 100%; max-width: 38em; font-size: 18px; } .g .agora div { display: grid; grid-template-columns: 7.5em 1fr; gap: 16px; padding-block: 13px; border-top: 1px solid rgb(18 53 42 / .2); }
+.g .agora div:last-child { border-bottom: 1px solid rgb(18 53 42 / .2); } .g .agora dt { font-weight: 560; } .g .agora dd { margin: 0; }
+.g .emenda { display: none; position: absolute; inset: -1px 0 auto; grid-template-columns: repeat(12, 1fr); pointer-events: none; } .g.viva .emenda { display: grid; }
+.g .emenda svg { --f: #205a47; display: block; width: 101%; aspect-ratio: 1; background: #17493a; }
+.g .frase { text-wrap: balance; font-size: clamp(34px, 4.7vw, 82px); line-height: 1.06; letter-spacing: -.035em; font-weight: 480; }
 .g .corrido { font-size: 18px; }
 
 /* textos das experiências */
@@ -144,7 +156,7 @@
 @media (max-width: 900px) {
   .g .abre-base { grid-template-columns: 1fr 1fr; align-items: end; font-size: 17px; } .g .abre-links { grid-column: 1 / -1; order: -1; } .g .abre-links a { flex: 1; padding: 0 8px; } .g .malha { --l: max(25vw, 100svh / 12); width: calc(var(--l) * 4); margin-left: calc(var(--l) * -2); grid-template-columns: repeat(4, 1fr); }
   .g .sobre, .g .blk, .g .awi, .g .hab li, .g .con-corpo, .g .legenda { grid-template-columns: minmax(0, 1fr); }
-  .g .sobre { gap: 36px; } .g .blk, .g .awi { min-height: 0; padding-block: 90px; gap: 44px; align-content: start; }
+  .g .frase { font-size: clamp(34px, 6.6vw, 58px); } .g .sobre { min-height: 0; padding-block: calc(33vw + 48px) 100px; gap: 44px; } .g .retrato { order: -1; width: min(76vw, 420px); justify-self: start; } .g .emenda { grid-template-columns: repeat(6, 1fr); } .g .emenda svg:nth-child(n + 13) { display: none; } .g .blk, .g .awi { min-height: 0; padding-block: 90px; gap: 44px; align-content: start; }
   .g .painel { grid-column: 1 / -1; } .g .mosaico { --v: 10px; } .g .jogo:last-child { grid-column: 1 / -1; }
   .g .sau { padding: 80px 18px 28px calc(10% + 20px); } .g .conta { font-size: 42vw; } .g .sau-texto { grid-template-columns: minmax(0, 1fr); gap: 16px; } .g .faixa p { width: 100%; padding-inline: 24px; font-size: 13vw; } .g .menos { font-size: 24px; }
   .g .palco { height: 420px; } .g .t { padding: 10px; }

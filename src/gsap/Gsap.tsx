@@ -10,8 +10,10 @@ import Marca, { MARCA, PASSARO } from "../shared/Marca";
 import { destino, semMovimento } from "../shared/rota";
 import { animar, trocarTela, type Largura } from "./animar";
 import { LETRAS, noInicio } from "./abertura";
+import { desenhoInicial } from "./azulejos";
 import Estampa from "./Estampa";
 import { Arte, RascunhoPainel } from "./Pecas";
+import Retrato from "./Retrato";
 import { gsap, ScrollTrigger, useGSAP } from "./plugins";
 import "./gsap.css";
 
@@ -80,8 +82,15 @@ export default function Gsap() {
       </section>
 
       <section className="sobre" aria-label="Sobre">
-        <p className="frase">{pessoa.sobre[0]}</p>
-        <p className="corrido">{pessoa.sobre[1]}</p>
+        <div className="emenda" aria-hidden="true">
+          {Array.from({ length: 24 }, (_, i) => <svg key={i} viewBox="0 0 100 100"><use href={`#az${desenhoInicial(i, 1)}`} /></svg>)}
+        </div>
+        <div className="sobre-texto">
+          <p className="frase">{pessoa.sobre[0]}</p>
+          <p className="corrido">{pessoa.sobre[1]}</p>
+          <dl className="agora" aria-label="Agora">{pessoa.agora.map(([o, q]) => <div key={o}><dt>{o}</dt><dd>{q}</dd></div>)}</dl>
+        </div>
+        <Retrato />
       </section>
 
       <div id="trabalho">
@@ -183,6 +192,7 @@ export default function Gsap() {
         <h1>{pessoa.nome} {pessoa.sobrenome}</h1>
         <p>{pessoa.papel}. {pessoa.email}, {pessoa.linkedin.replace(/^https:\/\/www\.|\/$/g, "")}, {pessoa.github.replace("https://", "")}</p>
         <p>{pessoa.sobre[1]}</p>
+        <p>{pessoa.agora.map(([o, q]) => `${o}: ${q}`).join(". ")}.</p>
         <h2>Experiência</h2>
         {experiencias.map((e) => <div key={e.id}><h3>{e.empresa}</h3><p>{e.cargo}, {e.periodo.toLowerCase()}. {e.resumo}</p><ul>{e.pontos.map((p) => <li key={p}>{p}</li>)}</ul></div>)}
         <h2>Projetos</h2>

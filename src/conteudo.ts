@@ -4,10 +4,15 @@ export const pessoa = {
   nome: "Jonatas",
   sobrenome: "Gollmann",
   papel: "Desenvolvedor na Awise",
-  resumo: "Crio experiências digitais modernas e acessíveis.",
+  resumo: "Crio experiências digitais com design, código e IA.",
   sobre: [
-    "Sou apaixonado por dar vida a designs e criar aplicações que cativam quem usa.",
-    "Minha curiosidade por tecnologia vem da infância. Hoje estudo Engenharia da Computação e trabalho principalmente com front-end, em React, Svelte e Vue, além de me aventurar em C#, Python e PHP.",
+    "Uno UX, código e IA para criar produtos que as pessoas gostam de usar.",
+    "Minha curiosidade por tecnologia vem da infância, e a nova era da IA só aumentou a vontade de criar. Trabalho com desenvolvimento, com foco em front-end, UX e UI, e também programo em C#, Python e PHP.",
+  ],
+  agora: [
+    ["Trabalho", "Desenvolvedor na Awise"],
+    ["Estudo", "Engenharia da Computação"],
+    ["Explorando", "IA no design e no código"],
   ],
   email: "jonatasgollmann@gmail.com",
   mailto: "mailto:jonatasgollmann@gmail.com?subject=Contato%20pelo%20site",

@@ -1,4 +1,5 @@
 import { montarAbertura } from "./abertura";
+import { montarRetrato } from "./vestir";
 import { Flip, gsap, MOVE, ScrollTrigger, SplitText } from "./plugins";
 
 /*
@@ -40,9 +41,12 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
     gsap.to(".abre h1", { yPercent: -24, ease: "none", scrollTrigger: saida });
     gsap.to(".malha", { y: () => window.innerHeight * 0.16, ease: "none", scrollTrigger: saida });
 
-    // ---------- sobre: a frase se preenche no ritmo da leitura ----------
-    SplitText.create(".frase", { type: "words", aria: "none", autoSplit: true, onSplit: (s) => gsap.fromTo(s.words, { opacity: 0.22 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: ".frase", start: "top 78%", end: "bottom 42%", scrub: 0.4 } }) });
+    // ---------- sobre: a estampa se desfaz, o capacete se monta e a frase se preenche no ritmo da leitura ----------
+    gsap.to(".emenda svg", { scale: 0, ease: "power2.in", stagger: (i) => (i < (grande ? 12 : 6) ? 0.45 : 0) + Math.random() * 0.6, scrollTrigger: { trigger: ".sobre", start: "top 88%", end: "top 12%", scrub: 0.4 } });
+    limpar.push(montarRetrato(raiz, true));
+    SplitText.create(".frase", { type: "words", aria: "none", autoSplit: true, onSplit: (s) => gsap.fromTo(s.words, { opacity: 0.22 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: ".frase", start: "top 80%", end: "bottom 56%", scrub: 0.4 } }) });
     gsap.from(".corrido", { y: 40, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".corrido", start: "top 88%" } });
+    gsap.from(".agora div", { y: 24, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.1, scrollTrigger: { trigger: ".agora", start: "top 92%" } });
 
     // ---------- Blokoto: rascunho, painel pronto e o jogo que ele cuida ----------
     const tracos = q(".blk .rascunho :is(path, rect)");
@@ -146,7 +150,10 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
     };
   });
 
-  mm.add("(prefers-reduced-motion: reduce)", () => montarAbertura(raiz, false));
+  mm.add("(prefers-reduced-motion: reduce)", () => {
+    const desfazer = [montarAbertura(raiz, false), montarRetrato(raiz, false)];
+    return () => desfazer.forEach((f) => f());
+  });
 
   let vivo = true;
   document.fonts.ready.then(() => { if (vivo) ScrollTrigger.refresh(); });
