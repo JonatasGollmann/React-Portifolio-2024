@@ -21,7 +21,7 @@ function digitar(caixa: HTMLElement) {
 /** O capacete se monta com a rolagem, abre para mostrar o rosto e volta com um clique no desenho. */
 export function montarRetrato(raiz: HTMLElement, anima: boolean) {
   const caixa = raiz.querySelector<HTMLElement>(".retrato")!, desenho = caixa.querySelector("svg")!;
-  const abre = [...caixa.querySelectorAll(".r-abre")], secao = raiz.querySelector<HTMLElement>(".sobre")!;
+  const abre = [...caixa.querySelectorAll(".r-abre")], secao = caixa.closest<HTMLElement>("section")!;
   const dentro = caixa.querySelector(".r-dentro");
   let vestido = false;
 

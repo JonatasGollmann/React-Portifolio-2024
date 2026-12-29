@@ -29,7 +29,7 @@ export interface Experiencia {
   ano: string;
   resumo: string;
   pontos: string[];
-  /** Nome curto de cada ponto, para as abas. */
+  /** Nome curto dos primeiros pontos, os que viram abas. Os demais aparecem só no currículo. */
   etapas?: string[];
   tecnologias: string[];
 }
@@ -45,10 +45,10 @@ export const experiencias: Experiencia[] = [
     pontos: [
       "Planejamento e desenvolvimento de novas telas, responsivas, com Vue, Ember, TypeScript, Tailwind e SCSS.",
       "Refatoração de telas legadas e padronização do sistema, com melhorias de UI e UX.",
-      "Correção de bugs e melhorias em aplicações existentes, lado a lado com outros devs.",
       "Uso de IA no planejamento, no desenvolvimento e na otimização.",
+      "Correção de bugs e melhorias em aplicações existentes, lado a lado com outros devs.",
     ],
-    etapas: ["Novas telas", "Telas legadas", "Correções", "IA no dia a dia"],
+    etapas: ["Novas telas", "Telas legadas", "IA no dia a dia"],
     tecnologias: ["Vue", "Ember", "TypeScript", "Tailwind", "SCSS"],
   },
   {

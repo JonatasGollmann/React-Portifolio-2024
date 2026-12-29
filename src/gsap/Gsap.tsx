@@ -114,7 +114,7 @@ export default function Gsap() {
             <Oficina largura={largura} />
             <p className="sr-only">A tela é ilustrativa, com dados de exemplo.</p>
             <dl className="cenas">
-              {awise.pontos.map((p, i) => <div key={p} className="cena legenda-a"><dt>{awise.etapas![i]}</dt><dd>{p}</dd></div>)}
+              {awise.etapas!.map((e, i) => <div key={e} className="cena legenda-a"><dt>{e}</dt><dd>{awise.pontos[i]}</dd></div>)}
             </dl>
           </div>
         </section>

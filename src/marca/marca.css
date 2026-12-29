@@ -1,0 +1,57 @@
+/* Kit de marca. As cores e a fonte vêm do :root; a estampa, do gsap.css. */
+.mk section { padding-block: clamp(64px, 9vw, 130px); scroll-margin-top: 0; }
+.mk h2 { font-size: clamp(32px, 3.6vw, 58px); }
+.mk button { cursor: pointer; }
+.mk-botao { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 18px; border-radius: 6px; background: var(--tinta); color: #fff; font-size: 16px; font-weight: 600; white-space: nowrap; transition: background .2s; }
+.mk-botao:hover { background: var(--folha); } .mk-botao svg { width: 18px; height: 18px; flex: none; }
+.mk-botao.leve { background: var(--claro); color: var(--tinta); } .mk-botao.leve:hover { background: #fff; }
+.mk-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* abertura: o corte que transforma um símbolo no outro */
+.g .mk-abre { min-height: 100svh; padding-block: 110px 56px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5vw; background: #1f5f47; color: #e2f3cd; overflow: clip; }
+.mk h1 { font-size: clamp(48px, 7.4vw, 132px); letter-spacing: -.045em; font-variation-settings: "wdth" 112, "wght" 560; }
+.mk-texto { display: grid; gap: 26px; justify-items: start; } .mk-texto p { max-width: 27em; font-size: 20px; line-height: 1.5; }
+.mk-texto nav { display: flex; flex-wrap: wrap; overflow: hidden; border-radius: 6px; background: var(--claro); color: var(--tinta); font-weight: 560; } .mk-texto nav button { min-height: 48px; padding: 0 18px; transition: background .2s; } .mk-texto nav button:hover { background: var(--papel); } .mk-texto nav :focus-visible { outline-offset: -4px; }
+.mk-corte { position: relative; width: min(38vw, 66svh); aspect-ratio: 1; margin-bottom: 40px; } .mk-corte svg { position: absolute; } .mk-guias { inset: 0; width: 100%; height: 100%; fill: none; stroke: #4f8f70; stroke-width: .4; }
+.mk-corte :is(.mk-a, .mk-b) { left: 8.333%; top: 8.333%; width: 83.334%; height: 83.334%; fill: currentColor; } .mk-corte .mk-b { transform: translateY(-1.66%); }
+.mk-a { clip-path: polygon(0 0, calc(var(--k) - 4%) 0, 0 calc(var(--k) - 4%)); } .mk-b { clip-path: polygon(var(--k) 0, 200% 0, 200% 200%, 0 200%, 0 var(--k)); }
+.mk input[type="range"] { width: 100%; height: 32px; accent-color: var(--folha); cursor: ew-resize; } .mk-corte input[type="range"] { position: absolute; left: 0; top: calc(100% + 10px); accent-color: #e2f3cd; }
+
+/* ícones */
+.g .mk-icones { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: center; }
+.mk-previa { aspect-ratio: 1; max-height: 72svh; width: 100%; display: grid; place-items: center; border-radius: 10px; transition: background-color .3s, color .3s; } .mk-previa svg { width: 46%; fill: currentColor; }
+.vazia { background: repeating-conic-gradient(#c3d3c2 0 25%, #eef4ec 0 50%) 50% / 24px 24px; } .mk-cor.vazia { background-size: 14px 14px; }
+.mk-mesa { display: grid; gap: 24px; justify-items: start; } .mk-escolha { border: 0; } .mk-escolha legend { margin-bottom: 9px; font-weight: 560; } .mk-escolha > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.mk-opcao { min-height: 46px; display: inline-flex; align-items: center; gap: 9px; padding: 0 15px; border-radius: 6px; background: var(--claro); font-weight: 560; transition: background .2s; } .mk-opcao:hover { background: #fff; } .mk-opcao svg { width: 18px; height: 18px; fill: currentColor; } .mk-opcao[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.mk-cor { width: 46px; height: 46px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgb(18 53 42 / .22); } .mk-cor[aria-pressed="true"] { outline: 3px solid var(--tinta); outline-offset: 3px; } .mk-escolha > div:has(.mk-cor) { gap: 14px; }
+.mk-aviso { min-height: 1.55em; font-weight: 560; } .mk-mesa .mk-aviso { margin-top: -12px; }
+
+/* avatar */
+.g .mk-avatar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: center; padding-top: 0; } .mk-frase { max-width: 27em; font-size: 19px; line-height: 1.5; }
+
+/* paleta: cada faixa tem a largura do seu uso, e abre quando apontada */
+.mk section header { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-bottom: 32px; } .mk section header p { flex: 1 1 18em; max-width: 34em; }
+.g .mk-paleta { background: #c3dcc2; }
+.mk-faixas { display: flex; height: min(56svh, 520px); border-radius: 10px; overflow: hidden; }
+.mk-faixas button { flex: var(--parte) 1 104px; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px 16px; text-align: left; line-height: 1.35; transition: flex-grow .45s cubic-bezier(.2, .8, .2, 1); } .mk-faixas button:is(:hover, :focus-visible) { flex-grow: 7; } .mk-faixas :focus-visible { outline-color: currentColor; outline-offset: -8px; }
+.mk-faixas b { font-size: 20px; font-weight: 600; } .mk-hex { font-variant-numeric: tabular-nums; } .mk-uso { height: 2.7em; font-size: 15px; }
+
+/* fonte */
+.mk-teste { width: 100%; margin-bottom: 20px; padding: 0; background: none; border: 0; border-bottom: 3px solid var(--tinta); font-size: clamp(64px, 16vw, 290px); line-height: 1.1; letter-spacing: -.035em; color: var(--tinta); border-radius: 0; } .mk .mk-teste:focus-visible { outline: 0; border-color: var(--traco); }
+.mk-eixos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 5vw; font-weight: 560; } .mk-eixos output { margin-left: 6px; font-variant-numeric: tabular-nums; font-weight: 400; }
+
+/* estampa */
+.g .mk-estampa { min-height: 88svh; display: grid; align-items: end; background: #17493a; overflow: clip; } .mk-estampa .estampa::after { display: none; }
+.mk-cartao { position: relative; width: min(480px, 100%); display: grid; gap: 16px; padding: 26px; border-radius: 10px; background: var(--claro); box-shadow: var(--sombra-menu); } .mk-cartao .leve { background: var(--papel); } .mk-cartao .leve:hover { background: #c3dcc2; }
+
+/* regras */
+.mk-regras ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 32px; } .mk-regras li > div { aspect-ratio: 1; display: grid; place-items: center; border-radius: 10px; overflow: hidden; } .mk-regras li svg { width: 40%; fill: currentColor; } .mk-regras li p { margin-top: 12px; font-size: 16px; line-height: 1.4; } .mk-regras b { display: block; font-size: 18px; font-weight: 600; } .mk-regras .errado b { color: #9c3522; }
+.mk-fim { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding: 26px max(4vw, 18px); background: var(--tinta); color: var(--claro); } .mk-fim a { display: inline-block; padding-block: 8px; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; } .mk .mk-fim :focus-visible { outline-color: var(--manteiga); }
+
+@media (max-width: 900px) {
+  .mk section { padding-top: 92px; } .g .mk-avatar { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 24px; }
+  .g .mk-abre { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 104px; } .mk-corte { width: min(100%, 44svh); } .mk-texto p { font-size: 18px; } .mk-texto nav { width: 100%; flex-wrap: nowrap; } .mk-texto nav button { flex: 1 1 auto; padding: 0 6px; font-size: clamp(14px, 4vw, 16px); }
+  .g .mk-icones { grid-template-columns: minmax(0, 1fr); gap: 32px; } .mk-previa { max-height: 46svh; } .mk-previa svg { width: auto; height: 50%; }
+  .mk-faixas { flex-direction: column; height: auto; } .mk-faixas button { flex: none; min-height: 78px; display: grid; grid-template-columns: 1fr auto; align-content: center; padding: 12px 16px; } .mk-uso { height: auto; grid-column: 1 / -1; }
+  .mk-regras ul { grid-template-columns: 1fr 1fr; }
+}

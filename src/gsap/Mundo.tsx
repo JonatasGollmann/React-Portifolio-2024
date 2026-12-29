@@ -15,7 +15,8 @@ export const Chao = () => (
 
 const CENAS: { id: string; nome: string; src?: string; texto: string; alt: string }[] = [
   { id: "jogo", nome: "O jogo", texto: "Mapas, avatares e partidas feitos de blocos, com multiplayer e edição em equipe. Está em alpha e é grátis.", alt: "Três mundos do Blokoto lado a lado: um castelo sob um sol vermelho, uma torre sobre a cidade à noite e uma ruína em luz roxa" },
-  ...LAIR,
+  // as outras telas do Lair ficam só na página do Blokoto
+  ...LAIR.filter((c) => c.id === "painel" || c.id === "planejamento"),
 ];
 
 // Montagem do jogo: a arte tem três mundos, e cada divisa segue o recorte entre eles, em pontos da imagem de 1536 x 819.

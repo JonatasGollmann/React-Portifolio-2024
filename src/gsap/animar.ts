@@ -86,18 +86,7 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
       return tl;
     };
 
-    // ---------- Awise: a interface nasce do rascunho, aposenta a versão antiga, quebra e é consertada ----------
-    const andar = gsap.to(".patas", { rotation: 7, transformOrigin: "50% 50%", duration: 0.12, repeat: -1, yoyo: true, ease: "none", paused: true });
-    const inseto = gsap.timeline({ paused: true, onStart: () => { andar.play(); }, onComplete: () => { andar.pause(); }, onReverseComplete: () => { andar.pause(); } })
-      .set(".inseto", { visibility: "visible" }, 0.4)
-      .fromTo(".inseto", { x: () => um(".palco").offsetWidth * 0.4, rotation: -90 }, { x: 0, duration: 1.1, ease: "power1.out" }, 0.4)
-      .to(".ruim", { backgroundColor: "#6b2a22", color: "#ffd9d0", duration: 0.2 }, 1.2)
-      .to(".awi .c2 > *", { x: 18, y: 12, rotation: 7, duration: 0.35, ease: "power2.in" }, 1.2);
-    const pronto = gsap.timeline({ paused: true })
-      .to(".inseto", { y: 260, rotation: 90, opacity: 0, duration: 0.6, ease: "power2.in" }, 0)
-      .to(".ruim", { opacity: 0.45, duration: 0.2 }, 0.15)
-      .fromTo(".bom", { height: 0, opacity: 0 }, { height: "auto", opacity: 1, duration: 0.35, ease: "power2.out" }, 0.2)
-      .fromTo(".aviso", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 0.45);
+    // ---------- Awise: a interface nasce do rascunho, aposenta a versão antiga e mostra a IA no trabalho ----------
     // A chegada: a coruja cruza a seção batendo a asa, sai pela direita e volta pela esquerda para pousar ao lado do nome.
     // São dois voos sempre para a direita, então ela nunca precisa virar à vista de todos. Os pontos partem do lugar do pouso.
     const voo = (pontos: number[][]) => () => {
@@ -150,15 +139,20 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
       .fromTo(".ordena", { color: "#6a6788" }, { color: "#4b3fd8", duration: 0.2 }, 1.6)
       .fromTo(".fila", { yPercent: 0 }, { yPercent: (i: number) => (porData[i] - i) * 100, duration: 0.8, ease: "power3.inOut" }, 1.75)
       .fromTo(".recado", { opacity: 0, scale: 0.7, transformOrigin: "0% 0%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 2.5);
-    const ia = gsap.timeline({ paused: true })
-      .fromTo(".ia", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.5)
-      .fromTo(".ia-pede", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "steps(30)" }, 0.9)
-      .fromTo(".ia li", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.35, ease: "power2.out" }, 1.95)
-      .fromTo(".ia li path", { drawSVG: "0%" }, { drawSVG: "100%", duration: 0.25, stagger: 0.35 }, 2.1)
-      .fromTo(".fila", { opacity: 0.18 }, { opacity: 1, duration: 0.3, stagger: 0.1 }, 3);
+    // IA: cada pedido é digitado e o resultado dele aparece. No celular só cabe um por vez, então o seguinte toma o lugar.
+    const ia = gsap.timeline({ paused: true }).fromTo(".ia", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.2);
+    (q(".ia-passo") as HTMLElement[]).forEach((p, i, todos) => {
+      const em = 0.45 + i * (grande ? 1 : 2.2);
+      if (!grande && i) ia.to(todos[i - 1], { opacity: 0, x: -30, duration: 0.25, ease: "power2.in" }, em - 0.25);
+      ia.fromTo(p, { opacity: 0, x: grande ? 0 : 30, y: grande ? 24 : 0 }, { opacity: 1, x: 0, y: 0, duration: 0.4, ease: "power3.out" }, em)
+        .fromTo(p.querySelector(".ia-pede"), { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "steps(22)" }, em + 0.2)
+        .fromTo(p.querySelectorAll(".ia-item"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, stagger: 0.09, ease: "power2.out" }, em + 0.8);
+      const barras = p.querySelectorAll(".ia-barra");
+      if (barras.length) ia.fromTo(barras, { scaleX: 0 }, { scaleX: 1, transformOrigin: "0% 50%", duration: (k) => (k ? 0.3 : 1.1), ease: "none" }, em + 1);
+    });
     // [a partir de que ponto, largura, momento]: um trecho inteiro por aba
-    type Momento = "rascunho" | "pronta" | "legado" | "nova" | "defeito" | "conserto" | "ia";
-    const passos: [number, Largura, Momento][] = [[0, "mesa", "rascunho"], [0.25, "mesa", "pronta"], [0.68, "celular", "pronta"], [1.03, "mesa", "legado"], [1.5, "mesa", "nova"], [2.03, "celular", "defeito"], [2.5, "celular", "conserto"], [3.03, "mesa", "ia"]];
+    type Momento = "rascunho" | "pronta" | "legado" | "nova" | "ia";
+    const passos: [number, Largura, Momento][] = [[0, "mesa", "rascunho"], [0.25, "mesa", "pronta"], [0.68, "celular", "pronta"], [1.03, "mesa", "legado"], [1.5, "mesa", "nova"], [2.03, "mesa", "ia"]];
     // Planejar: cada bilhete é uma pergunta que a tela pronta responde.
     const plano = gsap.timeline({ scrollTrigger: { trigger: grande ? ".awi" : ".palco", start: grande ? "top 40%" : "top 72%", end: "max", toggleActions: "play none none none" } });
     // O rascunho se monta caixa por caixa antes dos bilhetes. É um recorte, e não opacidade, porque o Flip da troca de largura também mexe nela.
@@ -179,17 +173,11 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
       const [, larg, momento] = passos[i];
       trocarTela(raiz, larg, avisar);
       palco.dataset.modo = momento;
-      if (momento === "defeito") { pronto.pause(0); inseto.play(); }
-      else if (momento === "conserto") { inseto.progress(1).pause(); pronto.play(); }
-      else { pronto.pause(0); inseto.pause(0); andar.pause(); gsap.set(".inseto", { visibility: "hidden" }); }
-      gsap.to(".awi .c2 > *", momento === "defeito" ? {} : { x: 0, y: 0, rotation: 0, duration: 0.5, ease: "back.out(2.2)" });
-      const codigo = larg === "celular";
-      if (grande) gsap.to(".codigo", { opacity: codigo ? 1 : 0, x: codigo ? 0 : 60, duration: 0.45, delay: codigo ? 0.45 : 0, ease: "power3.out", overwrite: true });
       if (momento === "nova") equipe.play(); else equipe.pause(0);
-      if (momento === "ia") ia.play(); else { ia.pause(0); gsap.set(q(".fila"), { opacity: 1 }); }
+      if (momento === "ia") ia.play(); else ia.pause(0);
     };
     if (grande) {
-      guiar(".awi", { trigger: ".awi", start: "top top", end: "+=110%" }, aplicar);
+      guiar(".awi", { trigger: ".awi", start: "top top", end: "+=85%" }, aplicar);
     } else {
       // No celular a tela fica presa no alto e os textos passam por baixo.
       (q(".legenda-a") as HTMLElement[]).forEach((l, i) => ScrollTrigger.create({ trigger: l, start: "top 70%", end: "bottom 70%", onUpdate: (s) => aplicar(i + s.progress * 0.99) }));
@@ -214,7 +202,7 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
     gsap.timeline({ scrollTrigger: { trigger: grande ? ".blk .vitrine" : cenas[0], start: "top 84%", end: grande ? "top 20%" : "top 26%", scrub: 0.4 } })
       .from(".pedaco", { yPercent: (i) => (i % 2 ? 104 : -104), duration: 0.6, stagger: 0.16, ease: "power2.out" }, 0);
     if (grande) {
-      const tl = guiar(".blk", { trigger: ".blk", start: "top top", end: "+=85%" });
+      const tl = guiar(".blk", { trigger: ".blk", start: "top top", end: "+=65%" });
       // A próxima imagem empurra a atual para o lado, no sentido das abas. Voltando, o caminho é o contrário.
       janelas.forEach((j, i) => {
         if (!i) return;

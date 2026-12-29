@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 
-export type Rota = "inicio" | "blokoto";
+export type Rota = "inicio" | "blokoto" | "marca";
 
 /** Rota por hash, que funciona em qualquer hospedagem estática. */
-const ler = (): Rota => (window.location.hash.startsWith("#/blokoto") ? "blokoto" : "inicio");
+const ler = (): Rota => (["blokoto", "marca"] as const).find((r) => window.location.hash.startsWith(`#/${r}`)) ?? "inicio";
 
 export function useRota(): Rota {
   const [rota, setRota] = useState(ler);

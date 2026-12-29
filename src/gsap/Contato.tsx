@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Copy, FileText, Github, Linkedin } from "lucide-react";
+import { Check, Copy, FileText, Github, Linkedin, Shapes } from "lucide-react";
 import { convite, pessoa } from "../conteudo";
 import { Malha } from "./Estampa";
 
@@ -40,6 +40,7 @@ export default function Contato() {
           <a href={pessoa.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin aria-hidden="true" />LinkedIn</a>
           <a href={pessoa.github} target="_blank" rel="noopener noreferrer"><Github aria-hidden="true" />GitHub</a>
           <button onClick={() => window.print()}><FileText aria-hidden="true" />Currículo em PDF</button>
+          <a href="#/marca"><Shapes aria-hidden="true" />Kit de marca</a>
         </div>
       </div>
     </section>

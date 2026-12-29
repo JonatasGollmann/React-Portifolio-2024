@@ -1,4 +1,5 @@
 import { montarAzulejos } from "./azulejos";
+import { cargaSaindo } from "../shared/carga";
 import { gsap, ScrollTrigger } from "./plugins";
 
 /*
@@ -79,7 +80,7 @@ export function montarAbertura(raiz: HTMLElement, anima: boolean) {
   };
 
   let vigia: ScrollTrigger | undefined, olhar: ((e: PointerEvent) => void) | undefined;
-  document.fonts.load('560 100px "Mona Sans Variable"').catch(() => undefined).then(() => {
+  document.fonts.load('560 100px "Mona Sans Variable"').catch(() => undefined).then(() => cargaSaindo).then(() => {
     if (!vivo) return;
     encaixar();
     titulo.style.visibility = "visible";
