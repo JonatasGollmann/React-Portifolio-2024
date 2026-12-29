@@ -270,9 +270,40 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
       .from(".repo", { y: 50, opacity: 0, duration: 0.7, stagger: 0.12, ease: "power3.out" }, 0.3);
     const entra = (arte: string) => ({ trigger: arte, start: "top 78%" });
     gsap.from(".fala", { y: 20, scale: 0.9, opacity: 0, transformOrigin: (i) => (i ? "0% 100%" : "100% 100%"), duration: 0.45, delay: 0.5, stagger: 0.6, ease: "back.out(1.5)", scrollTrigger: entra(".arte-conversa") });
-    gsap.timeline({ delay: 0.5, scrollTrigger: entra(".arte-site") })
-      .from(".a-site .rascunho > *", { drawSVG: "0%", duration: 0.5, stagger: 0.08, ease: "power2.inOut" })
-      .fromTo(".a-site .real", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.inOut" }, "-=0.2");
+    // Na Brisa a sala esquenta, a ventilação liga aos 30 graus e tudo volta ao normal. Com o ponteiro no cartão, acontece de novo.
+    const sala = { t: 0 }, numero = um(".b-numero"), mostrar = () => { numero.textContent = String(Math.round(sala.t)); gsap.set(".b-arco", { strokeDasharray: `${sala.t * 2} 200`, stroke: gsap.utils.interpolate("#f0855a", "#ff5a43", gsap.utils.clamp(0, 1, (sala.t - 24) / 7)) }); };
+    const esquentar = gsap.timeline({ paused: true })
+      .to(sala, { t: 32, duration: 1.3, ease: "power1.in", onUpdate: mostrar })
+      .to(".b-vento", { fill: "#a9c8ff", duration: 0.2 }, 1.1)
+      .to(".b-helice", { rotation: 1440, svgOrigin: "0 0", duration: 3.6, ease: "power1.inOut" }, 1.1)
+      .to(sala, { t: 24, duration: 2, ease: "power1.inOut", onUpdate: mostrar }, 2)
+      .to(".b-vento", { fill: "#bfa196", duration: 0.4 }, 4.3);
+    const ligada = gsap.timeline({ delay: 0.5, scrollTrigger: entra(".arte-brisa"), onComplete: () => { esquentar.play(0); } })
+      .to(sala, { t: 24, duration: 1.1, ease: "power3.out", onUpdate: mostrar })
+      .from(".b-barra", { drawSVG: "0%", duration: 0.8, stagger: 0.12, ease: "power3.out" }, 0.1);
+    mostrar();
+    limpar.push(() => { numero.textContent = "24"; });
+
+    // Na grade, a química cai em cima da física, as duas acusam o conflito e ela se muda para a vaga livre.
+    const aulas = gsap.utils.toArray<SVGGElement>(".h-aula"), quimica = aulas[aulas.length - 1], batem = [aulas[5].firstElementChild, quimica.firstElementChild];
+    const encaixar = gsap.timeline({ paused: true })
+      .to(quimica, { x: -64, y: -42, duration: 0.5, ease: "power3.inOut" })
+      .to(batem, { fill: "#c93a3f", duration: 0.12 }, 0.45)
+      .to(".h-certo", { opacity: 0, duration: 0.12 }, 0.45).to(".h-erro", { opacity: 1, duration: 0.12 }, 0.45)
+      .fromTo(quimica, { rotation: 0 }, { rotation: 4, transformOrigin: "50% 50%", duration: 0.07, repeat: 5, yoyo: true, ease: "none" }, 0.5)
+      .to(quimica, { x: 0, y: 0, duration: 0.6, ease: "back.out(1.3)" }, 1.7)
+      .to(batem, { fill: (i) => ["#5551cf", "#2c7a5d"][i], duration: 0.25 }, 1.8)
+      .to(".h-erro", { opacity: 0, duration: 0.12 }, 1.9).to(".h-certo", { opacity: 1, duration: 0.2 }, 2);
+    const montada = gsap.timeline({ delay: 0.5, scrollTrigger: entra(".arte-horario"), onComplete: () => { encaixar.play(0); } })
+      .from(aulas, { scale: 0, transformOrigin: "50% 50%", duration: 0.4, stagger: 0.05, ease: "back.out(1.6)" })
+      .from(".h-certo", { opacity: 0, duration: 0.3 });
+
+    // Com o ponteiro no cartão, a cena acontece de novo, sem cortar a que estiver no meio.
+    ([[".arte-brisa", ligada, esquentar], [".arte-horario", montada, encaixar]] as [string, gsap.core.Timeline, gsap.core.Timeline][]).forEach(([arte, chegada, cena]) => {
+      const cartao = um(arte).closest<HTMLElement>(".repo")!, repetir = () => { if (chegada.progress() === 1 && !cena.isActive()) cena.play(0); };
+      cartao.addEventListener("pointerenter", repetir);
+      limpar.push(() => cartao.removeEventListener("pointerenter", repetir));
+    });
 
     // ---------- no dia a dia ----------
     gsap.from(".hab li", { y: 24, opacity: 0, duration: 0.5, stagger: 0.05, ease: "power3.out", scrollTrigger: { trigger: ".hab ul", start: "top 86%" } });

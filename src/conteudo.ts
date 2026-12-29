@@ -97,12 +97,28 @@ export interface Projeto {
   tecnologias: string[];
   codigo: string;
   /** Desenho do projeto. Só aparece na página quem tem um. */
-  objeto?: "conversa" | "invasor" | "site";
+  objeto?: "conversa" | "invasor" | "brisa" | "horario";
 }
 
 const repo = (n: string) => `https://github.com/JonatasGollmann/${n}`;
 
 export const projetos: Projeto[] = [
+  {
+    nome: "Brisa",
+    ano: "2026",
+    descricao: "Prédio inteligente: sensores em um ESP32 simulado e um painel que acompanha tudo ao vivo. Feito em dupla com Pedro Marquetto.",
+    tecnologias: ["Python", "MQTT", "ESP32"],
+    codigo: repo("smart-building-iot"),
+    objeto: "brisa",
+  },
+  {
+    nome: "Grade Certa",
+    ano: "2026",
+    descricao: "Monta a grade de horários de uma escola sem conflito de professor, turma ou sala. Feito em equipe.",
+    tecnologias: ["Vue", "TypeScript", "Python"],
+    codigo: repo("grade-certa"),
+    objeto: "horario",
+  },
   {
     nome: "PuriAutomation",
     ano: "2026",
@@ -125,7 +141,6 @@ export const projetos: Projeto[] = [
     descricao: "Releitura da página do curso de Engenharia da Computação da faculdade.",
     tecnologias: ["React", "TypeScript", "Tailwind"],
     codigo: repo("React-DomAlbertoEngComp"),
-    objeto: "site",
   },
   {
     nome: "Condomínio",
@@ -147,7 +162,7 @@ export const projetos: Projeto[] = [
 export const perfilGithub = {
   usuario: "JonatasGollmann",
   desde: "2021",
-  repositorios: 17,
+  repositorios: 19,
   linguagens: [["TypeScript", 4], ["Python", 4], ["CSS", 2], ["PHP", 2], ["JavaScript", 1], ["Svelte", 1], ["HTML", 1]] as [string, number][],
 };
 
