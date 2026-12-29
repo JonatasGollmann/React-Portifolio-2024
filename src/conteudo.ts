@@ -13,7 +13,7 @@ export const pessoa = {
     ["Trabalho", "Desenvolvedor na Awise"],
     ["Estudo", "Engenharia da Computação"],
     ["Cursos", "Claude, da Anthropic"],
-    ["Gosto de", "Rock clássico, fotografia e natureza"],
+    ["Gosto de", "Rock, fotografia e natureza"],
   ],
   email: "jonatasgollmann@gmail.com",
   mailto: "mailto:jonatasgollmann@gmail.com?subject=Contato%20pelo%20site",
@@ -43,7 +43,7 @@ export const experiencias: Experiencia[] = [
     ano: "2025",
     resumo: "Entrei como estagiário e hoje sou desenvolvedor. A Awise é um sistema de gestão para lojas, com vendas, estoque, catálogo, WhatsApp e IA no mesmo lugar. Planejo as novas telas, padronizo a interface, cuido de testes automatizados e participo da revisão de código.",
     pontos: [
-      "Planejamento e desenvolvimento de novas telas, responsivas, com Vue, Ember, TypeScript, Tailwind e SCSS.",
+      "Planejamento e criação de telas responsivas com Vue, Ember, TypeScript, Tailwind e SCSS.",
       "Refatoração de telas legadas e padronização do sistema, com melhorias de UI e UX.",
       "Uso de IA no planejamento, no desenvolvimento e na otimização.",
       "Correção de bugs e melhorias em aplicações existentes, lado a lado com outros devs.",

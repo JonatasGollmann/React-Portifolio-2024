@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import Barra from "./shared/Barra";
-import { tirarCarga } from "./shared/carga";
+import { fonte, tirarCarga } from "./shared/carga";
 import { useRota } from "./shared/rota";
 
 const Inicio = lazy(() => import("./gsap/Gsap"));
@@ -11,7 +11,7 @@ const TITULOS = { inicio: "Jonatas Gollmann, desenvolvedor", marca: "Kit de marc
 
 /** Só monta junto com a página, quando o código dela já chegou. */
 function Chegou() {
-  useEffect(() => { document.fonts.load('560 100px "Mona Sans Variable"').catch(() => undefined).then(tirarCarga); }, []);
+  useEffect(() => { fonte().then(tirarCarga); }, []);
   return null;
 }
 

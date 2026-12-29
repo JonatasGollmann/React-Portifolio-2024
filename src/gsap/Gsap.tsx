@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useRef, useState } from "react";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Briefcase, Github, GraduationCap, Linkedin, Mail, Music, Sparkles } from "lucide-react";
 import logoBlokoto from "../assets/blokoto_logo.svg";
 import { diaADia, exp, experiencias, ferramentas, habilidades, jogo, pessoa, projetos } from "../conteudo";
 import { CORUJA } from "../shared/coruja";
@@ -22,6 +22,9 @@ import Retrato from "./Retrato";
 import { manterLugar, voltarAoLugar } from "./lugar";
 import { gsap, ScrollTrigger, useGSAP } from "./plugins";
 import "./gsap.css";
+
+/** Um ícone para cada item de pessoa.agora, na mesma ordem. */
+const AGORA = [Briefcase, GraduationCap, Sparkles, Music];
 
 const Externo = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 
@@ -98,7 +101,7 @@ export default function Gsap() {
         <div className="sobre-texto">
           <p className="frase">{pessoa.sobre[0]}</p>
           <p className="corrido">{pessoa.sobre[1]}</p>
-          <dl className="agora" aria-label="Agora">{pessoa.agora.map(([o, q]) => <div key={o}><dt>{o}</dt><dd>{q}</dd></div>)}</dl>
+          <dl className="agora" aria-label="Agora">{pessoa.agora.map(([o, q], i) => { const Icone = AGORA[i]; return <div key={o}><dt><Icone aria-hidden="true" />{o}</dt><dd>{q}</dd></div>; })}</dl>
         </div>
         <Retrato />
       </section>
@@ -110,7 +113,7 @@ export default function Gsap() {
             <h2 className="awi-nome"><svg className="passaro" viewBox="60 60 1480 890" aria-hidden="true"><path d={CORUJA.corpo} /><path className="asa" d={CORUJA.asa} /></svg><span className="awi-letras">{awise.empresa}</span></h2>
             <p className="blk-frase">{awise.resumo.split(". ")[0]}.</p>
             <Texto>{awise.resumo.split(". ").slice(1).join(". ")}</Texto>
-            <p className="meta">{awise.cargo}, {awise.periodo.toLowerCase()}</p>
+            <p className="meta"><span className="so-cel">Sistema de gestão para lojas</span>{awise.cargo}, {awise.periodo.toLowerCase()}</p>
             <a className="acao acao-a" href="https://www.useawise.com/" target="_blank" rel="noopener noreferrer">
               Conhecer a Awise
               <span className="acao-icone" aria-hidden="true"><svg viewBox="60 60 1480 890"><path d={PASSARO} /></svg></span>

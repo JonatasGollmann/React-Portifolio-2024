@@ -15,6 +15,9 @@ const carga = document.getElementById("carga");
 const raiz = document.documentElement;
 const espere = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
 
+/** A fonte do nome. Se o navegador não responder, a página segue sem ela depois de quatro segundos. */
+export const fonte = () => Promise.race([document.fonts.load('560 100px "Mona Sans Variable"').catch(() => undefined), espere(4000)]);
+
 let soltar = () => {};
 const nova = () => new Promise<void>((r) => { soltar = r; });
 /** Cumprida quando a cortina começa a abrir; cada troca de página tem a sua. A abertura espera por ela para o nome não entrar escondido. */
