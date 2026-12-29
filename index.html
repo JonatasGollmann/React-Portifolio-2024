@@ -25,8 +25,10 @@
     <style>
       @property --k { syntax: "<percentage>"; inherits: true; initial-value: 200%; }
       /* sem barra de rolagem até a cortina abrir; o espaço dela fica reservado, na mesma cor, para nada pular depois */
-      html.carregando { overflow: hidden; scrollbar-gutter: stable; background: #1f5f47; }
-      #carga { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #1f5f47; color: #e2f3cd; --fim: calc(100vw + 100vh); clip-path: polygon(0 0, var(--fim) 0, 0 var(--fim)); transition: clip-path .75s cubic-bezier(.7, 0, .25, 1); }
+      html.carregando { background: #1f5f47; }
+      /* só com mouse: o Safari do iPhone lida mal com o html travado; no toque, quem segura o dedo é a própria cortina */
+      @media (hover: hover) and (pointer: fine) { html.carregando { overflow: hidden; scrollbar-gutter: stable; } }
+      #carga { position: fixed; inset: 0; z-index: 100; touch-action: none; display: grid; place-items: center; background: #1f5f47; color: #e2f3cd; --fim: calc(100vw + 100vh); clip-path: polygon(0 0, var(--fim) 0, 0 var(--fim)); transition: clip-path .75s cubic-bezier(.7, 0, .25, 1); }
       #carga.sai { clip-path: polygon(0 0, 0 0, 0 0); }
       /* na troca de página, a cortina vem do canto oposto e sai no mesmo sentido */
       #carga.entra { transition: none; animation: carga-entra .7s cubic-bezier(.7, 0, .25, 1) both; }
