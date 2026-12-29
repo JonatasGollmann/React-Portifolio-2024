@@ -1,9 +1,9 @@
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { Github, Linkedin, Mail } from "lucide-react";
 import logoBlokoto from "../assets/blokoto_logo.svg";
-import { convite, diaADia, exp, experiencias, ferramentas, habilidades, jogo, pessoa, projetos } from "../conteudo";
+import { diaADia, exp, experiencias, ferramentas, habilidades, jogo, pessoa, projetos } from "../conteudo";
 import { CORUJA } from "../shared/coruja";
-import Marca, { MARCA, PASSARO } from "../shared/Marca";
+import Marca, { PASSARO } from "../shared/Marca";
 import { destino, semMovimento } from "../shared/rota";
 import { animar, type Largura } from "./animar";
 import { LETRAS, noInicio } from "./abertura";
@@ -12,6 +12,7 @@ import Estampa from "./Estampa";
 import Abas from "./Abas";
 import Brasao from "./Brasao";
 import Chamados from "./Chamados";
+import Contato from "./Contato";
 import { Chao, Vitrine } from "./Mundo";
 import Oficina from "./Oficina";
 import Projetos from "./Projetos";
@@ -173,17 +174,7 @@ export default function Gsap() {
         <p>Também uso {ferramentas.slice(0, -1).join(", ")} e {ferramentas[ferramentas.length - 1]}.</p>
       </section>
 
-      <section id="contato" className="con" aria-label="Contato">
-        <h2 aria-label="Vamos conversar"><span className="linha estica" aria-hidden="true">Vamos</span><span className="linha" aria-hidden="true"><span className="estica">conversar</span></span></h2>
-        <div className="con-corpo">
-          <p>{convite}</p>
-          <div>
-            <a className="email" href={pessoa.mailto}>{pessoa.email}</a>
-            <p className="elos"><Externo href={pessoa.linkedin}>LinkedIn</Externo><Externo href={pessoa.github}>GitHub</Externo><button onClick={() => window.print()}>Currículo em PDF</button></p>
-          </div>
-          <svg className="selo" viewBox="-1 -1 51 51" aria-hidden="true"><path d={MARCA} /></svg>
-        </div>
-      </section>
+      <Contato />
 
       <div className="cv">
         <h1>{pessoa.nome} {pessoa.sobrenome}</h1>

@@ -29,19 +29,24 @@ const versoes = [
   null,
 ];
 
+/** Os azulejos. Usa os desenhos que a Estampa da abertura define. */
+export const Malha = memo(() => (
+  <div className="malha">
+    {Array.from({ length: AZULEJOS }, (_, i) => (
+      <div key={i} className="azulejo">
+        {[0, 1].map((face) => <svg key={face} viewBox="0 0 100 100" data-tom={tomInicial(i + face)}><use href={`#az${desenhoInicial(i, face)}`} /></svg>)}
+      </div>
+    ))}
+  </div>
+));
+
 /** Fundo da abertura: o J e o capacete em várias versões. */
 const Estampa = memo(() => (
   <div className="estampa" aria-hidden="true">
     <svg width="0" height="0" style={{ position: "absolute" }}>
       {versoes.map((v, i) => <symbol key={i} id={`az${i}`} viewBox="0 0 100 100">{v}</symbol>)}
     </svg>
-    <div className="malha">
-      {Array.from({ length: AZULEJOS }, (_, i) => (
-        <div key={i} className="azulejo">
-          {[0, 1].map((face) => <svg key={face} viewBox="0 0 100 100" data-tom={tomInicial(i + face)}><use href={`#az${desenhoInicial(i, face)}`} /></svg>)}
-        </div>
-      ))}
-    </div>
+    <Malha />
   </div>
 ));
 export default Estampa;
