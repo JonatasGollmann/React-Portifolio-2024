@@ -3,7 +3,7 @@
 export const pessoa = {
   nome: "Jonatas",
   sobrenome: "Gollmann",
-  papel: "Desenvolvedor na Awise",
+  papel: "Desenvolvedor Front-End na Awise",
   resumo: "Crio experiências digitais com design, código e IA.",
   sobre: [
     "Uno UX, código e IA para criar produtos que as pessoas gostam de usar.",
@@ -12,7 +12,7 @@ export const pessoa = {
   agora: [
     ["Trabalho", "Desenvolvedor na Awise"],
     ["Estudo", "Engenharia da Computação"],
-    ["Explorando", "IA no design e no código"],
+    ["Cursos", "Claude, da Anthropic"],
     ["Gosto de", "Rock clássico, fotografia e natureza"],
   ],
   email: "jonatasgollmann@gmail.com",
@@ -38,10 +38,10 @@ export const experiencias: Experiencia[] = [
   {
     id: "awise",
     empresa: "Awise",
-    cargo: "Desenvolvedor",
-    periodo: "Desde abril de 2025",
+    cargo: "Front-end",
+    periodo: "Desde dezembro de 2025",
     ano: "2025",
-    resumo: "Entrei como estagiário e hoje sou desenvolvedor. A Awise é um sistema de gestão para lojas, com vendas, estoque, catálogo, WhatsApp e IA no mesmo lugar. Hoje planejo as novas telas, padronizo a interface e tenho mais responsabilidade em cada entrega.",
+    resumo: "Entrei como estagiário e hoje sou desenvolvedor. A Awise é um sistema de gestão para lojas, com vendas, estoque, catálogo, WhatsApp e IA no mesmo lugar. Planejo as novas telas, padronizo a interface, cuido de testes automatizados e participo da revisão de código.",
     pontos: [
       "Planejamento e desenvolvimento de novas telas, responsivas, com Vue, Ember, TypeScript, Tailwind e SCSS.",
       "Refatoração de telas legadas e padronização do sistema, com melhorias de UI e UX.",
@@ -59,7 +59,7 @@ export const experiencias: Experiencia[] = [
     ano: "2024",
     resumo: "A secretaria não tinha um setor de TI estruturado. Organizei as peças e os chamados, montei o fluxo de manutenção e o cadastro de tudo o que era feito. No dia a dia, também fazia a manutenção dos equipamentos.",
     pontos: [
-      "Tempo de resposta aos chamados técnicos reduzido em 90%.",
+      "Tempo de resposta aos chamados técnicos reduzido em 90%. O que levava semanas passou a ser atendido e resolvido no mesmo dia.",
       "Processos de TI organizados e documentados, mais fáceis de acompanhar.",
       "Padrão de manutenção preventiva, com menos falhas e equipamentos que duram mais.",
     ],
@@ -158,3 +158,34 @@ export const ferramentas = ["Figma", "Photoshop", "VS Code", "Git", "GitHub"];
 
 export const convite =
   "Estou sempre aberto a novas oportunidades e desafios. Me escreva para falar de projetos, colaborações ou qualquer outra coisa.";
+
+/** O currículo resumido em PDF. Este texto vai junto com o site, então telefone e endereço ficam de fora. */
+export const curriculo = {
+  cidade: "Santa Cruz do Sul, RS",
+  site: "https://www.jotas.dev.br/",
+  perfil: "Desenvolvedor front-end com foco em UX e UI. Trabalho com Vue, TypeScript e Tailwind, uso IA no planejamento e no código, e também programo em C#, Python e PHP.",
+  experiencias: [
+    {
+      cargo: "Desenvolvedor Front-End, Awise",
+      periodo: "Desde abril de 2025, com início como estagiário",
+      pontos: [
+        "Planejamento e desenvolvimento de novas telas para um sistema de gestão de lojas.",
+        "Refatoração de telas legadas e padronização da interface.",
+        "Testes automatizados, revisão de código e uso de IA.",
+      ],
+    },
+    {
+      cargo: "Estagiário em TI, Secretaria de Saúde de Santa Cruz do Sul",
+      periodo: exp("saude").periodo,
+      pontos: [exp("saude").pontos[0], "Processos de TI organizados e documentados, com manutenção preventiva."],
+    },
+    {
+      cargo: "Desenvolvedor voluntário, Blokoto",
+      periodo: exp("blokoto").periodo,
+      pontos: ["Ferramentas administrativas do jogo e novas funcionalidades no site."],
+    },
+  ],
+  formacao: ["Engenharia da Computação", "Cursando, desde 2021"],
+  cursos: [["Cursos de Claude", "Anthropic, em andamento"], ["Full Stack JavaScript", "The Odin Project, em andamento"]],
+  aviso: ["Currículo resumido", "Completo por e-mail"],
+};

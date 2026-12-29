@@ -4,11 +4,10 @@ import { tirarCarga } from "./shared/carga";
 import { useRota } from "./shared/rota";
 
 const Inicio = lazy(() => import("./gsap/Gsap"));
-const Blokoto = lazy(() => import("./blokoto/Blokoto"));
 const Branding = lazy(() => import("./marca/Branding"));
 
-const PAGINAS = { inicio: Inicio, blokoto: Blokoto, marca: Branding };
-const TITULOS = { inicio: "Jonatas Gollmann, desenvolvedor", blokoto: "Blokoto, por Jonatas Gollmann", marca: "Kit de marca, Jonatas Gollmann" };
+const PAGINAS = { inicio: Inicio, marca: Branding };
+const TITULOS = { inicio: "Jonatas Gollmann, desenvolvedor", marca: "Kit de marca, Jonatas Gollmann" };
 
 /** Só monta junto com a página, quando o código dela já chegou. */
 function Chegou() {
@@ -27,7 +26,7 @@ export default function App() {
   return (
     <>
       <button className="pular" onClick={() => document.getElementById("conteudo")?.focus()}>Pular para o conteúdo</button>
-      {rota !== "inicio" && <Barra rota={rota} />}
+      {rota !== "inicio" && <Barra />}
       <main id="conteudo" tabIndex={-1} key={rota} className="entrada">
         <Suspense fallback={<div className="carregando">Carregando…</div>}>
           <Pagina />

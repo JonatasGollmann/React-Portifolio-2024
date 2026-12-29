@@ -87,7 +87,7 @@ export function svgDoAvatar(desenho: SVGSVGElement, { capacete, cenario }: { cap
     const estilo = getComputedStyle(original);
     PINTURA.forEach((p) => parte.setAttribute(p, estilo.getPropertyValue(p)));
   });
-  const fora = [".r-cursor", ...(capacete ? [] : [".r-capacete"]), ...(cenario ? [] : [".r-fundo", ".r-telas"])];
+  const fora = [".r-cursor", ".r-frestas", ".r-lascas", ...(capacete ? [] : [".r-capacete"]), ...(cenario ? [] : [".r-fundo", ".r-telas"])];
   copia.querySelectorAll(fora.join()).forEach((e) => e.remove());
   copia.querySelectorAll("[class]").forEach((e) => e.removeAttribute("class"));
   copia.removeAttribute("style");

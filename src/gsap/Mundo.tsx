@@ -1,5 +1,6 @@
 import mundos from "../assets/blokoto/tres-mundos.webp";
-import { LAIR } from "../blokoto/lair";
+import painel from "../assets/blokoto/lair-painel.webp";
+import sprints from "../assets/blokoto/lair-sprints.webp";
 import Abas from "./Abas";
 import { RascunhoPainel } from "./Pecas";
 
@@ -15,8 +16,9 @@ export const Chao = () => (
 
 const CENAS: { id: string; nome: string; src?: string; texto: string; alt: string }[] = [
   { id: "jogo", nome: "O jogo", texto: "Mapas, avatares e partidas feitos de blocos, com multiplayer e edição em equipe. Está em alpha e é grátis.", alt: "Três mundos do Blokoto lado a lado: um castelo sob um sol vermelho, uma torre sobre a cidade à noite e uma ruína em luz roxa" },
-  // as outras telas do Lair ficam só na página do Blokoto
-  ...LAIR.filter((c) => c.id === "painel" || c.id === "planejamento"),
+  // telas do Lair, o painel de moderação (1470 x 784)
+  { id: "painel", nome: "O painel", src: painel, texto: "O Lair mostra à equipe de moderação o que precisa de atenção: a fila de denúncias, as contas punidas e os motivos mais comuns.", alt: "Visão geral do Lair, com 17 denúncias na fila, gráfico dos últimos 14 dias e motivos mais comuns" },
+  { id: "planejamento", nome: "Planejamento", src: sprints, texto: "Um quadro de sprints organiza o que vem depois, da correção urgente à próxima funcionalidade.", alt: "Quadro de sprints do Lair, com tarefas a fazer, em andamento e em revisão" },
 ];
 
 // Montagem do jogo: a arte tem três mundos, e cada divisa segue o recorte entre eles, em pontos da imagem de 1536 x 819.

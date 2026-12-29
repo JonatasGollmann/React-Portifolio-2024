@@ -2,6 +2,7 @@ import { montarAbertura } from "./abertura";
 import { montarAzulejos } from "./azulejos";
 import { bagunca, calendario, decimo, grade, processos, type Cartao } from "./arranjos";
 import { montarRetrato } from "./vestir";
+import { cargaSaindo } from "../shared/carga";
 import { CORUJA } from "../shared/coruja";
 import { Flip, gsap, MOVE, ScrollTrigger, SplitText } from "./plugins";
 
@@ -38,6 +39,13 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
 
     gsap.fromTo(".andamento", { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
 
+    // No celular o menu sai da frente ao descer e volta ao subir.
+    if (!grande) {
+      const topo = um(".topo");
+      ScrollTrigger.create({ start: 0, end: "max", onUpdate: (s) => topo.classList.toggle("recolhe", s.direction > 0 && s.scroll() > 120) });
+      limpar.push(() => topo.classList.remove("recolhe"));
+    }
+
     // ---------- abertura: ao rolar, o nome e a estampa se separam ----------
     limpar.push(montarAbertura(raiz, true));
     const saida = { trigger: ".abre", start: "top top", end: "bottom top", scrub: 0.4 };
@@ -47,12 +55,16 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
     // ---------- sobre: a estampa se desfaz, o capacete se monta e a frase se preenche no ritmo da leitura ----------
     gsap.to(".emenda svg", { scale: 0, ease: "power2.in", stagger: (i) => (i < (grande ? 12 : 6) ? 0.45 : 0) + Math.random() * 0.6, scrollTrigger: { trigger: ".sobre", start: "top 88%", end: "top 12%", scrub: 0.4 } });
     limpar.push(montarRetrato(raiz, true));
+    // No celular o avatar sai de trás da estampa e sobe mais rápido que o texto.
+    if (!grande) gsap.fromTo(".retrato svg", { y: 60 }, { y: -14, ease: "none", scrollTrigger: { trigger: ".sobre", start: "top 90%", end: "top 10%", scrub: 0.4 } });
     SplitText.create(".frase", { type: "words", aria: "none", autoSplit: true, onSplit: (s) => gsap.fromTo(s.words, { opacity: 0.22 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: ".frase", start: "top 80%", end: "bottom 56%", scrub: 0.4 } }) });
     gsap.from(".corrido", { y: 40, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".corrido", start: "top 88%" } });
     gsap.from(".agora div", { y: 24, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.1, scrollTrigger: { trigger: ".agora", start: "top 92%" } });
 
     // ---------- experiências: o que as três têm em comum ----------
     q(".blk-frase").forEach((f) => SplitText.create(f, { type: "words", aria: "none", autoSplit: true, onSplit: (s) => gsap.fromTo(s.words, { opacity: 0.25 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: f.closest("section"), start: "top 62%", end: "top 8%", scrub: 0.4 } }) }));
+    /** A seção inteira prende. Quando ela é mais alta que a tela, como em celulares pequenos, prende ao mostrar o fim, onde estão as abas. */
+    const prender = (secao: string) => ({ trigger: secao, start: () => (um(secao).offsetHeight > window.innerHeight + 1 ? "bottom bottom" : "top top") });
     /**
      * Abas de uma seção fixada. A rolagem só escolhe a aba e enche a barra; o conteúdo de cada uma roda no próprio tempo,
      * então o trecho preso pode ser curto e ninguém para no meio de uma troca. Na linha do tempo devolvida, a aba i vai de i a i + 1.
@@ -96,13 +108,12 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
     const ida = voo([[-0.2, -0.03], [0.2, -0.07], [0.7, -0.1], [1.12, -0.11]]);
     const volta = voo([[-0.17, 0.07], [-0.11, 0.035], [-0.05, 0.008], [0, 0]]);
     const rastros = q(".rastro path") as unknown as SVGPathElement[], passaro = um<SVGSVGElement>(".passaro");
-    const tracar = () => {
+    /** Leva os rastros ao lugar do pouso. Confere a cada passo, porque no celular a seção muda de altura com a barra do navegador. */
+    const alinhar = () => {
       const s = um(".awi").getBoundingClientRect(), n = um(".awi-nome").getBoundingClientRect(), larg = parseFloat(getComputedStyle(passaro).width);
-      rastros.forEach((r, i) => {
-        r.setAttribute("d", [ida, volta][i]());
-        r.setAttribute("transform", `translate(${n.left - s.left + larg / 2} ${n.top - s.top + n.height / 2})`);
-      });
+      rastros.forEach((r) => r.setAttribute("transform", `translate(${n.left - s.left + larg / 2} ${n.top - s.top + n.height / 2})`));
     };
+    const tracar = () => { rastros.forEach((r, i) => r.setAttribute("d", [ida, volta][i]())); alinhar(); };
     tracar();
     ScrollTrigger.addEventListener("refreshInit", tracar);
     limpar.push(() => { ScrollTrigger.removeEventListener("refreshInit", tracar); rastros.forEach((r) => r.removeAttribute("d")); });
@@ -123,11 +134,11 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
     const bater = gsap.timeline({ paused: true, repeat: -1, onRepeat: () => { if (!voando) bater.pause(0); } })
       .to(".asa", { attr: { d: CORUJA.alto }, duration: 0.2, ease: "sine.inOut" })
       .to(".asa", { attr: { d: CORUJA.asa }, duration: 0.16, ease: "sine.in" });
-    chegada.eventCallback("onUpdate", () => { const p = chegada.progress(); voando = p > 0.01 && p < 0.86; if (voando) bater.play(); });
+    chegada.eventCallback("onUpdate", () => { const p = chegada.progress(); voando = p > 0.01 && p < 0.86; if (voando) bater.play(); alinhar(); });
     const acenar = () => { bater.play(); };
     um(".awi-nome").addEventListener("pointerenter", acenar);
     limpar.push(() => raiz.querySelector(".awi-nome")?.removeEventListener("pointerenter", acenar));
-    if (grande) chegada.from(".awi .vitrine", { y: () => window.innerHeight * 0.24, rotationX: 32, scale: 0.92, transformPerspective: 1500, transformOrigin: "50% 100%", duration: 0.85, ease: "power2.out" }, 0.15);
+    chegada.from(".awi .vitrine", { y: () => window.innerHeight * (grande ? 0.24 : 0.12), rotationX: 32, scale: 0.92, transformPerspective: 1500, transformOrigin: "50% 100%", duration: 0.85, ease: "power2.out" }, 0.15);
     SplitText.create(".awi-letras", { type: "chars", mask: "chars", aria: "none", autoSplit: true, onSplit: (s) => gsap.fromTo(s.chars, { yPercent: 115 }, { yPercent: 0, ease: "power2.out", stagger: 0.12, scrollTrigger: { trigger: ".awi", start: "top 24%", end: "top 5%", scrub: 0.9 } }) });
     limpar.push(() => { delete raiz.querySelector<HTMLElement>(".palco")?.dataset.modo; });
     // Lugar de cada cliente quando a lista é ordenada por data.
@@ -154,7 +165,7 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
     type Momento = "rascunho" | "pronta" | "legado" | "nova" | "ia";
     const passos: [number, Largura, Momento][] = [[0, "mesa", "rascunho"], [0.25, "mesa", "pronta"], [0.68, "celular", "pronta"], [1.03, "mesa", "legado"], [1.5, "mesa", "nova"], [2.03, "mesa", "ia"]];
     // Planejar: cada bilhete é uma pergunta que a tela pronta responde.
-    const plano = gsap.timeline({ scrollTrigger: { trigger: grande ? ".awi" : ".palco", start: grande ? "top 40%" : "top 72%", end: "max", toggleActions: "play none none none" } });
+    const plano = gsap.timeline({ scrollTrigger: { trigger: grande ? ".awi" : ".palco", start: grande ? "top 40%" : "top 80%", end: "max", toggleActions: "play none none none" } });
     // O rascunho se monta caixa por caixa antes dos bilhetes. É um recorte, e não opacidade, porque o Flip da troca de largura também mexe nela.
     plano.fromTo(".tela .t", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, stagger: 0.08, ease: "power2.out" }, 0);
     const depois = 0.7;
@@ -176,43 +187,29 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
       if (momento === "nova") equipe.play(); else equipe.pause(0);
       if (momento === "ia") ia.play(); else ia.pause(0);
     };
-    if (grande) {
-      guiar(".awi", { trigger: ".awi", start: "top top", end: "+=85%" }, aplicar);
-    } else {
-      // No celular a tela fica presa no alto e os textos passam por baixo.
-      (q(".legenda-a") as HTMLElement[]).forEach((l, i) => ScrollTrigger.create({ trigger: l, start: "top 70%", end: "bottom 70%", onUpdate: (s) => aplicar(i + s.progress * 0.99) }));
-      aplicar(0);
-    }
+    guiar(".awi", { ...prender(".awi"), end: "+=85%" }, aplicar);
 
     // ---------- Blokoto: os blocos fazem o chão, o rascunho vira painel e o jogo se monta ----------
     const blocos = q(".bloco");
     gsap.from(blocos, { yPercent: -170, scale: 0.7, opacity: 0, ease: "power2.in", stagger: (i) => (blocos[i].offsetTop ? 0 : 0.5) + Math.random() * 0.7, scrollTrigger: { trigger: ".chao", start: "top 98%", end: "bottom 62%", scrub: 0.4 } });
-    const cenas = q(".blk .cena"), janelas = cenas.map((c) => c.querySelector<HTMLElement>(".janela")!);
+    const janelas = q(".blk .janela") as HTMLElement[];
     /** O painel chega como rascunho, e uma varredura o troca pela tela pronta. */
     const varrer = (tl: gsap.core.Timeline, em: number) => tl
       .from(q(".esboco :is(path, rect)"), { drawSVG: "0%", duration: 0.2, stagger: 0.003, ease: "none" }, em - 0.3)
       .fromTo(".c-painel img", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.3, ease: "none" }, em)
       .fromTo(".varre", { left: "0%", opacity: 0 }, { left: "100%", opacity: 1, duration: 0.3, ease: "none" }, em)
       .to(".varre", { opacity: 0, duration: 0.02 }, em + 0.3);
-    /** Chegada de um quadro com a rolagem: a imagem sobe de baixo para cima e assenta. */
-    const subir = (alvo: HTMLElement, gatilho: ScrollTrigger.Vars) => gsap.timeline({ scrollTrigger: { ...gatilho, scrub: 0.3 } })
-      .fromTo(alvo, { clipPath: "inset(100% 0% 0% 0% round 10px)" }, { clipPath: "inset(0% 0% 0% 0% round 10px)", duration: 0.6, ease: "power2.out" }, 0)
-      .fromTo(alvo.querySelector("img"), { scale: 1.14 }, { scale: 1, duration: 0.6, ease: "power2.out" }, 0);
     // O jogo é uma montagem: os três mundos vêm de cima e de baixo e se juntam no meio.
-    gsap.timeline({ scrollTrigger: { trigger: grande ? ".blk .vitrine" : cenas[0], start: "top 84%", end: grande ? "top 20%" : "top 26%", scrub: 0.4 } })
+    gsap.timeline({ scrollTrigger: { trigger: ".blk .vitrine", start: grande ? "top 84%" : "top 92%", end: grande ? "top 20%" : "bottom bottom", scrub: 0.4 } })
       .from(".pedaco", { yPercent: (i) => (i % 2 ? 104 : -104), duration: 0.6, stagger: 0.16, ease: "power2.out" }, 0);
-    if (grande) {
-      const tl = guiar(".blk", { trigger: ".blk", start: "top top", end: "+=65%" });
-      // A próxima imagem empurra a atual para o lado, no sentido das abas. Voltando, o caminho é o contrário.
-      janelas.forEach((j, i) => {
-        if (!i) return;
-        tl.fromTo(j, { xPercent: 101 }, { xPercent: 0, duration: 0.5, ease: "power3.inOut", immediateRender: true }, i)
-          .to(janelas[i - 1], { xPercent: -32, duration: 0.5, ease: "power3.inOut" }, i);
-      });
-      varrer(tl, 1.55);
-    } else {
-      janelas.forEach((j, i) => { if (!i) return; const tl = subir(j, { trigger: cenas[i], start: "top 90%", end: "top 30%" }); if (cenas[i].matches(".c-painel")) varrer(tl, 0.62); });
-    }
+    const tl = guiar(".blk", { ...prender(".blk"), end: "+=65%" });
+    // A próxima imagem empurra a atual para o lado, no sentido das abas. Voltando, o caminho é o contrário.
+    janelas.forEach((j, i) => {
+      if (!i) return;
+      tl.fromTo(j, { xPercent: 101 }, { xPercent: 0, duration: 0.5, ease: "power3.inOut", immediateRender: true }, i)
+        .to(janelas[i - 1], { xPercent: -32, duration: 0.5, ease: "power3.inOut" }, i);
+    });
+    varrer(tl, 1.55);
 
     // ---------- Saúde: cem chamados jogados viram ordem. Os mesmos cartões passam por todos os arranjos ----------
     const quadros = q(".chamados");
@@ -241,7 +238,7 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
     por(quadros[0], bagunca);
     gsap.set(conta, { opacity: 0 });
     // Chegam caindo, por cima do fim do Blokoto.
-    gsap.from(quadros[0].querySelectorAll(".queda"), { y: grande ? -620 : -260, ease: "power2.in", stagger: { amount: 0.6, from: "random" }, scrollTrigger: { trigger: ".sau", start: "top 85%", end: grande ? "top 34%" : "top 0%", scrub: 0.4 } });
+    gsap.from(quadros[0].querySelectorAll(".queda"), { y: grande ? -620 : -260, ease: "power2.in", stagger: { amount: 0.6, from: "random" }, scrollTrigger: { trigger: ".sau", start: "top 85%", end: grande ? "top 34%" : "bottom bottom", scrub: 0.4 } });
     // O brasão se monta peça por peça enquanto a seção chega, e a engrenagem acompanha a rolagem.
     const longe = [[-46, -40], [46, -40], [-46, 46], [46, 46]];
     gsap.timeline({ defaults: { ease: "power2.out" }, scrollTrigger: { trigger: ".brasao", start: "top 92%", end: grande ? "top 34%" : "top 30%", scrub: 0.5 } })
@@ -255,8 +252,7 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
       .from(".b-ponta", { opacity: 0, duration: 0.15 }, 1.35);
     gsap.to(".b-roda", { rotation: 360, svgOrigin: "121 129", ease: "none", scrollTrigger: { trigger: ".sau", start: "top bottom", end: "bottom top", scrub: 0.5 } });
     // Tudo acontece no mesmo quadro: os cem cartões viram dez, depois fichas de processo e, por fim, o calendário.
-    // No computador a seção inteira prende; no celular, só o quadro com as abas.
-    const ordem = guiar(".sau", { trigger: grande ? ".sau" : ".sau .vitrine", start: grande ? "top top" : "center 54%", end: "+=75%" });
+    const ordem = guiar(".sau", { ...prender(".sau"), end: "+=75%" });
     noventa(ordem, 0.06);
     ordem.to(conta, { opacity: 0, duration: 0.12, ease: "none" }, 1);
     levar(ordem, quadros[0], processos, 1.02, 0.34, 0.14);
@@ -288,11 +284,12 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
       .fromTo(".con .estica", { fontVariationSettings: eixo(75, 300) }, { fontVariationSettings: eixo(118), duration: 1.2, ease: "power3.inOut" })
       .from(".con-convite > *", { opacity: 0, duration: 0.5, stagger: 0.15, ease: "none" }, 0)
       .from(".fale", { y: 50, opacity: 0, duration: 0.8, ease: "power3.out" }, 0.35);
-    const aponta = (e: PointerEvent) => { if (e.pointerType === "mouse" && !(e.target as Element).closest(".fale")) piso.apontar(e.clientX, e.clientY); };
+    const aponta = (e: PointerEvent) => { if (!(e.target as Element).closest(".fale")) piso.apontar(e.clientX, e.clientY); };
     const comemora = () => piso.onda();
     con.addEventListener("pointermove", aponta);
+    con.addEventListener("pointerdown", aponta);
     con.addEventListener("copiou", comemora);
-    limpar.push(() => { con.removeEventListener("pointermove", aponta); con.removeEventListener("copiou", comemora); piso.desfazer(); });
+    limpar.push(() => { con.removeEventListener("pointermove", aponta); con.removeEventListener("pointerdown", aponta); con.removeEventListener("copiou", comemora); piso.desfazer(); });
 
     return () => {
       raiz.classList.remove("viva", "viva-grande");
@@ -306,6 +303,9 @@ export function animar(raiz: HTMLElement, avisar: (l: Largura) => void) {
   });
 
   let vivo = true;
-  document.fonts.ready.then(() => { if (vivo) { ScrollTrigger.sort(); ScrollTrigger.refresh(); } });
+  const medir = () => { if (vivo) { ScrollTrigger.sort(); ScrollTrigger.refresh(); } };
+  document.fonts.ready.then(medir);
+  // Atrás do pre-loader a largura pode ser outra; com ele fora, os trechos fixados são medidos de novo.
+  cargaSaindo.then(medir);
   return () => { vivo = false; mm.revert(); };
 }

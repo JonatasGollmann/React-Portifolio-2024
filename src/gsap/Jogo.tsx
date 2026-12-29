@@ -136,6 +136,7 @@ function criar(tela: HTMLCanvasElement, avisar: (f: Fase, pontos: number) => voi
   };
 }
 
+const TOQUE = window.matchMedia("(hover: none)").matches;
 const TITULO: Partial<Record<Fase, string>> = { pausa: "Pausado", vitoria: "Você venceu!", derrota: "Fim de jogo" };
 
 export default function Jogo() {
@@ -190,8 +191,8 @@ export default function Jogo() {
       onPointerDown={(e) => { if (!jogando || e.button) return; const j = jogo.current!; j.voltar(); j.mirar(e.clientX - caixa.current!.getBoundingClientRect().left); j.atirar(); }}
     >
       <canvas ref={tela} aria-hidden="true" onClick={() => { if (fase === "demo") comecar(); }} />
-      <div className="jogo-fim" role="status">{TITULO[fase] && <><b>{TITULO[fase]}</b><span>{fase === "pausa" ? "Volte o mouse ou aperte uma seta" : `${pontos} pontos`}</span></>}</div>
-      {fase === "jogo" && <p className="jogo-dica" aria-hidden="true">Mouse ou setas movem. Clique ou espaço atira.</p>}
+      <div className="jogo-fim" role="status">{TITULO[fase] && <><b>{TITULO[fase]}</b><span>{fase === "pausa" ? (TOQUE ? "Toque para continuar" : "Volte o mouse ou aperte uma seta") : `${pontos} pontos`}</span></>}</div>
+      {fase === "jogo" && <p className="jogo-dica" aria-hidden="true">{TOQUE ? "Toque onde quer ir. Cada toque atira." : "Mouse ou setas movem. Clique ou espaço atira."}</p>}
       {!jogando && <button ref={botao} onClick={comecar}>{fase === "demo" ? "Jogar" : "Jogar de novo"}</button>}
     </div>
   );

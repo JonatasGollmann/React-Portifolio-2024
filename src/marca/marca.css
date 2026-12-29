@@ -52,6 +52,7 @@
   .mk section { padding-top: 92px; } .g .mk-avatar { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 24px; }
   .g .mk-abre { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 104px; } .mk-corte { width: min(100%, 44svh); } .mk-texto p { font-size: 18px; } .mk-texto nav { width: 100%; flex-wrap: nowrap; } .mk-texto nav button { flex: 1 1 auto; padding: 0 6px; font-size: clamp(14px, 4vw, 16px); }
   .g .mk-icones { grid-template-columns: minmax(0, 1fr); gap: 32px; } .mk-previa { max-height: 46svh; } .mk-previa svg { width: auto; height: 50%; }
+  .mk-corte { justify-self: center; } .mk-mesa { justify-items: stretch; } .mk-acoes > * { flex: 1 1 auto; } .mk-escolha:nth-of-type(4) > div { display: grid; grid-template-columns: repeat(4, 1fr); } .mk-escolha:nth-of-type(4) .mk-opcao { justify-content: center; padding: 0; font-size: 15px; }
   .mk-faixas { flex-direction: column; height: auto; } .mk-faixas button { flex: none; min-height: 78px; display: grid; grid-template-columns: 1fr auto; align-content: center; padding: 12px 16px; } .mk-uso { height: auto; grid-column: 1 / -1; }
   .mk-regras ul { grid-template-columns: 1fr 1fr; }
 }

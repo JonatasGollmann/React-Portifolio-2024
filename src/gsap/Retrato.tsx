@@ -1,9 +1,7 @@
 import { memo } from "react";
 import { cantos, espelho } from "../shared/cantos";
 import { CAPACETE } from "../shared/Capacete";
-
-/** Lado esquerdo, lado direito, crista e bigode, na ordem do desenho. */
-const PECAS = CAPACETE.match(/M[^Z]+Z/g)!;
+import { FRESTAS, LAMINAS } from "./laminas";
 
 const ORELHA: [number, number][] = [[52, 92], [52, 122], [48, 122], [40, 114], [40, 92]];
 const LENTE: [number, number][] = [[58, 80], [92, 80], [95, 83], [95, 100], [88, 107], [66, 107], [55, 96], [55, 83]];
@@ -21,7 +19,7 @@ const COLA: [number, number, number, string][] = [[8, 96, 22, "a"], [8, 105, 34,
 const Retrato = memo(() => (
   <div className="retrato">
     <svg viewBox="0 0 200 220" role="img" aria-label="Ilustração de Jonatas, de óculos, cavanhaque e mullet, em frente a duas telas">
-      <defs><clipPath id="quadro"><rect width="200" height="220" rx="7" /></clipPath></defs>
+      <defs><clipPath id="quadro"><rect width="200" height="220" rx="7" /></clipPath><clipPath id="elmo"><path d={CAPACETE} /></clipPath>{LAMINAS.map((l, i) => <clipPath key={i} id={`lamina${i}`}><path d={l.corte} /></clipPath>)}</defs>
       <g clipPath="url(#quadro)">
         <rect width="200" height="220" className="r-fundo" />
         <g className="r-telas">
@@ -29,7 +27,7 @@ const Retrato = memo(() => (
           {[COLA.slice(0, 5), COLA.slice(5)].map((linhas, i) => (
             <g key={i} className="r-codigo">
               {linhas.map(([x, y, w, c]) => <rect key={y} className={`r-cod r-${c}`} x={x} y={y} width={w} height="4" rx="1" />)}
-              <rect className="r-cursor" width="2" height="6" />
+              <rect className="r-cursor" x="0" y="0" width="2" height="6" />
             </g>
           ))}
         </g>
@@ -64,7 +62,11 @@ const Retrato = memo(() => (
           <path className="r-escuro" d={cantos([[10, 20], [90, 20], [90, 86], [86, 90], [14, 90], [10, 86]]) + cantos([[31, 5], [69, 5], [69, 24], [31, 24]])} />
           <path className="r-aceso" d={cantos(OLHO, 1) + cantos(OLHO.map(([x, y]): [number, number] => [100 - x, y]).reverse(), 1)} />
         </g></g>
-        {PECAS.map((d) => <g key={d} className="peca"><g className="r-abre"><path d={d} /></g></g>)}
+        <g className="r-elmo">
+          {LAMINAS.map((l, i) => <g key={i} className="peca"><g className="r-abre"><path d={l.d} clipPath={`url(#lamina${i})`} /></g></g>)}
+          <g className="r-frestas"><path d={FRESTAS} clipPath="url(#elmo)" /><path d={CAPACETE} /></g>
+        </g>
+        <g className="r-lascas">{Array.from({ length: 18 }, (_, i) => <path key={i} className={`r-lasca r-lasca${i % 3}`} d={i % 2 ? "M0 0H5L0 5Z" : "M3 0H7L4 3H0Z"} />)}</g>
       </g>
     </svg>
   </div>

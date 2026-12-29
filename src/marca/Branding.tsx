@@ -174,7 +174,7 @@ export default function Branding() {
       <Paleta />
       <Fonte />
 
-      <section className="mk-estampa" id="mk-estampa" aria-labelledby="t-estampa" onPointerMove={(e) => { if (e.pointerType === "mouse") azulejos.current?.apontar(e.clientX, e.clientY); }}>
+      <section className="mk-estampa" id="mk-estampa" aria-labelledby="t-estampa" onPointerMove={(e) => azulejos.current?.apontar(e.clientX, e.clientY)} onPointerDown={(e) => azulejos.current?.apontar(e.clientX, e.clientY)}>
         <Estampa />
         <div className="mk-cartao">
           <h2 id="t-estampa">Estampa</h2>

@@ -94,17 +94,17 @@ export function montarAbertura(raiz: HTMLElement, anima: boolean) {
       trigger: abre, start: "top bottom", end: "bottom top",
       onToggle: ({ isActive }) => [troca, espera].forEach((a) => a?.paused(!isActive)),
     });
-    if (window.matchMedia("(hover: hover)").matches) {
-      olhar = (e) => estampa.apontar(e.clientX, e.clientY);
-      abre.addEventListener("pointermove", olhar);
-    }
+    // Com o mouse, basta passar por cima; no celular, tocar.
+    olhar = (e) => estampa.apontar(e.clientX, e.clientY);
+    abre.addEventListener("pointermove", olhar);
+    abre.addEventListener("pointerdown", olhar);
   });
 
   return () => {
     vivo = false;
     troca?.kill(); espera?.kill(); vigia?.kill();
     window.removeEventListener("resize", encaixar);
-    if (olhar) abre.removeEventListener("pointermove", olhar);
+    if (olhar) { abre.removeEventListener("pointermove", olhar); abre.removeEventListener("pointerdown", olhar); }
     estampa.desfazer();
     gsap.killTweensOf(dentro);
     gsap.set([...dentro, ...raiz.querySelectorAll(".abre-base > *")], { clearProps: "all" });

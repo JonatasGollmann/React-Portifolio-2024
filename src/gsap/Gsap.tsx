@@ -4,6 +4,7 @@ import logoBlokoto from "../assets/blokoto_logo.svg";
 import { diaADia, exp, experiencias, ferramentas, habilidades, jogo, pessoa, projetos } from "../conteudo";
 import { CORUJA } from "../shared/coruja";
 import Marca, { PASSARO } from "../shared/Marca";
+import { cargaSaindo } from "../shared/carga";
 import { destino, semMovimento } from "../shared/rota";
 import { animar, type Largura } from "./animar";
 import { LETRAS, noInicio } from "./abertura";
@@ -13,6 +14,7 @@ import Abas from "./Abas";
 import Brasao from "./Brasao";
 import Chamados from "./Chamados";
 import Contato from "./Contato";
+import Curriculo from "./Curriculo";
 import { Chao, Vitrine } from "./Mundo";
 import Oficina from "./Oficina";
 import Projetos from "./Projetos";
@@ -22,6 +24,9 @@ import { gsap, ScrollTrigger, useGSAP } from "./plugins";
 import "./gsap.css";
 
 const Externo = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
+
+/** A primeira frase aparece sempre; o resto fica para telas com espaço. */
+const Texto = ({ children: t }: { children: string }) => { const i = t.indexOf(". ") + 1; return <p>{i ? t.slice(0, i) : t}{i > 0 && <span className="mais">{t.slice(i)}</span>}</p>; };
 
 /** Onde cada tecnologia aparece neste portfólio. */
 const onde = (t: string) => [...experiencias.filter((e) => e.tecnologias.includes(t)).map((e) => e.empresa), ...projetos.filter((p) => p.tecnologias.includes(t)).map((p) => p.nome)];
@@ -40,7 +45,10 @@ export default function Gsap() {
       if (!alvo) { if (vivo) voltarAoLugar(); return; }
       destino.id = "";
       ScrollTrigger.refresh();
-      window.scrollTo(0, alvo.getBoundingClientRect().top + window.scrollY);
+      const parar = () => { if (vivo) window.scrollTo(0, alvo.getBoundingClientRect().top + window.scrollY); };
+      parar();
+      // Quando a cortina abre, os trechos fixados são medidos de novo e a seção pode ter andado.
+      cargaSaindo.then(parar);
     });
     return () => { vivo = false; };
   }, []);
@@ -62,7 +70,6 @@ export default function Gsap() {
           <button onClick={() => ir("trabalho")}>Trabalho</button>
           <button onClick={() => ir("projetos")}>Projetos</button>
           <button onClick={() => ir("contato")}>Contato</button>
-          <a href="#/blokoto">Blokoto</a>
           <span className="andamento" aria-hidden="true" />
         </nav>
       </header>
@@ -74,7 +81,7 @@ export default function Gsap() {
           <span className="medida" aria-hidden="true" />
         </h1>
         <div className="abre-base">
-          <p className="abre-texto"><b>{pessoa.nome} {pessoa.sobrenome}</b><br />{pessoa.papel}</p>
+          <p className="abre-texto"><b>{pessoa.nome} {pessoa.sobrenome}</b><br />{pessoa.papel.replace(" na ", " na\u00a0")}</p>
           <nav className="abre-links" aria-label="Redes e e-mail">
             <Externo href={pessoa.linkedin}><Linkedin aria-hidden="true" />LinkedIn</Externo>
             <Externo href={pessoa.github}><Github aria-hidden="true" />GitHub</Externo>
@@ -102,7 +109,7 @@ export default function Gsap() {
           <div className="dizer">
             <h2 className="awi-nome"><svg className="passaro" viewBox="60 60 1480 890" aria-hidden="true"><path d={CORUJA.corpo} /><path className="asa" d={CORUJA.asa} /></svg><span className="awi-letras">{awise.empresa}</span></h2>
             <p className="blk-frase">{awise.resumo.split(". ")[0]}.</p>
-            <p>{awise.resumo.split(". ").slice(1).join(". ")}</p>
+            <Texto>{awise.resumo.split(". ").slice(1).join(". ")}</Texto>
             <p className="meta">{awise.cargo}, {awise.periodo.toLowerCase()}</p>
             <a className="acao acao-a" href="https://www.useawise.com/" target="_blank" rel="noopener noreferrer">
               Conhecer a Awise
@@ -127,10 +134,10 @@ export default function Gsap() {
           <div className="dizer">
             <h2><img src={logoBlokoto} alt="Blokoto" /></h2>
             <p className="blk-frase">{jogo.frase}</p>
-            <p>{jogo.texto}</p>
-            <p>{jogo.papel}</p>
+            <Texto>{jogo.texto}</Texto>
+            <p className="mais">{jogo.papel}</p>
             <p className="meta">{blokoto.cargo}, {blokoto.periodo}</p>
-            <a className="acao" href="#/blokoto">
+            <a className="acao" href="https://www.blokoto.com/" target="_blank" rel="noopener noreferrer">
               Conhecer o Blokoto
               <span className="acao-icone" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path className="a-cabeca" d="M7 3.5h10v10H7z" /><path className="a-olhos" d="M10 7.5v2M14 7.5v2" /><path className="a-ombros" d="M4 21.5v-2l2.5-2.5h11l2.5 2.5v2" /></svg>
@@ -147,7 +154,7 @@ export default function Gsap() {
             <Brasao />
             <h2>{saude.empresa}</h2>
             <p className="blk-frase">{saude.resumo.split(". ")[0]}.</p>
-            <p>{saude.resumo.split(". ").slice(1).join(". ")}</p>
+            <Texto>{saude.resumo.split(". ").slice(1).join(". ")}</Texto>
             <p className="meta">{saude.cargo}<br />{saude.periodo}</p>
           </div>
           <div className="vitrine">
@@ -156,7 +163,7 @@ export default function Gsap() {
               {saude.pontos.map((p, i) => (
                 <figure key={p} className="cena">
                   <Chamados etapa={i} />
-                  <figcaption><strong>{saude.etapas![i]}</strong><span>{p}{i === 0 && " De cada dez minutos de espera, sobrou um."}</span></figcaption>
+                  <figcaption><strong>{saude.etapas![i]}</strong><span>{p}</span></figcaption>
                 </figure>
               ))}
             </div>
@@ -176,18 +183,7 @@ export default function Gsap() {
 
       <Contato />
 
-      <div className="cv">
-        <h1>{pessoa.nome} {pessoa.sobrenome}</h1>
-        <p>{pessoa.papel}. {pessoa.email}, {pessoa.linkedin.replace(/^https:\/\/www\.|\/$/g, "")}, {pessoa.github.replace("https://", "")}</p>
-        <p>{pessoa.sobre[1]}</p>
-        <p>{pessoa.agora.map(([o, q]) => `${o}: ${q}`).join(". ")}.</p>
-        <h2>Experiência</h2>
-        {experiencias.map((e) => <div key={e.id}><h3>{e.empresa}</h3><p>{e.cargo}, {e.periodo.toLowerCase()}. {e.resumo}</p><ul>{e.pontos.map((p) => <li key={p}>{p}</li>)}</ul></div>)}
-        <h2>Projetos</h2>
-        {projetos.map((p) => <p key={p.nome}><b>{p.nome}</b> ({p.tecnologias.join(", ")}, {p.ano}). {p.descricao}</p>)}
-        <h2>Habilidades</h2>
-        <p>{[...habilidades, ...ferramentas].join(", ")}.</p>
-      </div>
+      <Curriculo />
     </div>
   );
 }

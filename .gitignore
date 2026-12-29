@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Senhas e chaves
+.env
+.env.*
+!.env.example

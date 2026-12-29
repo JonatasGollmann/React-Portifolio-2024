@@ -21,8 +21,6 @@ body { font-family: var(--texto); font-size: 17px; line-height: 1.55; background
 .barra nav a { min-height: 46px; display: grid; place-items: center; padding: 0 17px; transition: background .2s; }
 .barra nav a:hover { background: var(--papel); }
 .barra nav :focus-visible { outline-offset: -4px; }
-.barra nav [aria-current] { box-shadow: inset 0 -3px var(--folha); }
-@media (max-width: 520px) { .barra nav { font-size: 14px; } .barra nav a { padding: 0 10px; } }
-@media (max-width: 380px) { .barra nav { font-size: 13px; } .barra nav a { padding: 0 8px; } }
+@media (max-width: 520px) { .barra nav a { padding: 0 13px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
 @media print { .barra, .pular { display: none; } html, body { background: #fff; color: #000; } }

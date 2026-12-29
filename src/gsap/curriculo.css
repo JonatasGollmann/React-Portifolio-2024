@@ -1,0 +1,25 @@
+/* Currículo: uma folha A4, com as cores e a fonte do kit de marca */
+.g .cv { display: none; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  .g { background: #fff; overflow: visible; } .g > :not(.cv) { display: none !important; }
+  .g .cv { display: block; color: #12352a; font-size: 10.8pt; line-height: 1.5; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .g .cv section { padding: 0; } .g .cv a { color: inherit; text-decoration: none; }
+
+  .g .cv-topo { position: relative; display: flex; justify-content: space-between; align-items: center; height: 42mm; padding-left: 14mm; color: #e2f3cd; overflow: hidden; }
+  .g .cv-topo > * { position: relative; } .g .cv-topo .cv-fundo { position: absolute; inset: 0; width: 100%; height: 100%; } .g .cv-estampa { flex: none; height: 42mm; width: 42mm; }
+  .g .cv-topo .cv-aviso { position: absolute; top: 0; right: 0; width: 42mm; height: 14mm; padding: 3mm 0 0 4mm; font-size: 8.4pt; line-height: 1.4; color: #12352a; } .g .cv-aviso b { font-weight: 680; }
+  .g .cv h1 { font-size: 29pt; line-height: 1; letter-spacing: -.025em; word-spacing: .12em; font-variation-settings: "wdth" 112, "wght" 580; white-space: nowrap; }
+  .g .cv-papel { margin-top: 2mm; font-size: 12.5pt; } .g .cv-contato { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: .6mm 7mm; margin-top: 4mm; font-size: 8.6pt; font-weight: 520; color: #fff; }
+
+  /* só o bloco inteiro é posicionado: item a item, o PDF gravaria o texto fora de ordem */
+  .g .cv-corpo { position: relative; display: grid; grid-template-columns: 1fr 55mm; gap: 11mm; padding: 13mm 14mm 0; }
+  .g :is(.cv-principal, .cv-lado) { display: grid; align-content: start; gap: 10mm; }
+  .g .cv h2 { margin-bottom: 3.4mm; padding-top: 2.6mm; border-top: .7mm solid #2a6b50; font-size: 15pt; line-height: 1.1; letter-spacing: -.02em; font-weight: 600; color: #1f5f47; }
+  .g .cv h3 { font-size: 11.6pt; line-height: 1.25; letter-spacing: -.005em; font-weight: 640; } .g .cv-data { color: #2a6b50; font-weight: 540; }
+  .g .cv article { break-inside: avoid; } .g .cv article + article { margin-top: 7mm; } .g .cv-lado article + article { margin-top: 3mm; }
+  .g .cv-principal ul { margin-top: 2mm; display: grid; gap: 1.2mm; }
+  .g .cv-principal li { display: flex; gap: 2.3mm; } .g .cv-principal li::before { content: ""; flex: none; height: 0; margin-top: .48em; border: solid #2a6b50; border-width: 1.7mm 1.7mm 0 0; border-right-color: transparent; }
+  .g .cv-lado { font-size: 10pt; } .g .cv-lado h3 { font-size: 10.6pt; } .g .cv-lista { display: grid; grid-template-columns: 1fr 1fr; gap: .6mm 4mm; font-weight: 540; }
+}
